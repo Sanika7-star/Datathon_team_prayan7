@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ज्ञानसेतु GyanSetu — Bridge to Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#1a5c38;--g2:#0f3d26;--g3:#2e7d52;--glt:#e8f5ee;
+  --s:#e07b1a;--s2:#c4640f;--slt:#fdf3e7;
+  --n:#1a2d5a;--n2:#0f1e3d;--nlt:#e8ecf7;
+  --t:#1d7a6b;--tlt:#e4f5f2;
+  --x:#b5451b;--xlt:#faeee8;
+  --cr:#fafaf6;--tx:#1a1a1a;--tx2:#4a4a4a;--tx3:#6b6b6b;
+  --bd:#e0e0d8;--bd2:#c8c8be;--bg:#f7f7f2;--card:#fff;
+  --sh:0 2px 16px rgba(26,92,56,.10);--sh2:0 4px 32px rgba(26,44,90,.13);
+  --r:12px;--r2:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);overflow-x:hidden;}
+.pg{display:none;min-height:100vh;flex-direction:column;}
+.pg.on{display:flex;animation:fu .35s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ── */
+nav.mn{background:var(--n2);border-bottom:3px solid var(--s);padding:.85rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:500;flex-shrink:0;}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:#fff;cursor:pointer;}
+.logo .dot{color:var(--s);}
+.logo .gtag{font-family:'DM Sans',sans-serif;font-size:.56rem;font-weight:700;
+  background:var(--s);color:var(--n2);padding:.1rem .42rem;border-radius:20px;
+  margin-left:.4rem;letter-spacing:.04em;vertical-align:middle;}
+.nr{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
+.nl{color:rgba(255,255,255,.6);font-size:.74rem;font-weight:500;cursor:pointer;
+  padding:.36rem .62rem;border-radius:6px;transition:.2s;border:none;background:transparent;
+  font-family:'DM Sans',sans-serif;}
+.nl:hover,.nl.on{color:#fff;background:rgba(255,255,255,.1);}
+.nb{padding:.38rem .88rem;border-radius:7px;font-size:.74rem;font-weight:600;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.26);color:#fff;background:transparent;
+  font-family:'DM Sans',sans-serif;transition:.2s;}
+.nb:hover{background:rgba(255,255,255,.13);}
+.nb.p{background:var(--s);border-color:var(--s);color:var(--n2);}
+.lsel{padding:.36rem .7rem;border-radius:7px;background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.22);color:#fff;font-size:.74rem;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;max-width:140px;}
+.lsel option{background:var(--n2);color:#fff;}
+.a11bar{display:flex;gap:.26rem;}
+.a11{width:29px;height:29px;border-radius:6px;border:1.5px solid rgba(255,255,255,.17);
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);cursor:pointer;
+  font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.a11:hover,.a11.on{border-color:var(--s);color:var(--s);background:rgba(224,123,26,.13);}
+
+/* ── VOICE STRIP ── */
+.vstrip{background:linear-gradient(90deg,var(--n2),#1a3a6b);
+  border-bottom:2px solid var(--s);padding:.55rem 1.4rem;
+  display:flex;align-items:center;gap:.82rem;flex-shrink:0;}
+.vsi{width:28px;height:28px;border-radius:50%;background:rgba(224,123,26,.2);
+  border:1.5px solid rgba(224,123,26,.5);display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;font-size:.85rem;}
+.vsws{display:flex;align-items:center;gap:2px;height:13px;flex-shrink:0;}
+.vsw{width:2.5px;border-radius:2px;background:var(--s);}
+.vsw.a{animation:wv .65s ease-in-out infinite;}
+.vsw:nth-child(1){height:4px;animation-delay:0s}
+.vsw:nth-child(2){height:9px;animation-delay:.1s}
+.vsw:nth-child(3){height:13px;animation-delay:.2s}
+.vsw:nth-child(4){height:6px;animation-delay:.3s}
+.vsw:nth-child(5){height:10px;animation-delay:.4s}
+@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.vsw.stop{animation:none!important;height:3px!important;}
+.vstxt{font-size:.72rem;color:rgba(255,255,255,.8);flex:1;}
+.vstxt strong{color:var(--s);}
+.vstop{padding:.2rem .6rem;border-radius:5px;border:1px solid rgba(255,255,255,.2);
+  background:transparent;color:rgba(255,255,255,.5);font-size:.65rem;cursor:pointer;
+  font-family:'DM Sans',sans-serif;flex-shrink:0;}
+
+/* ── SHARED ── */
+.wrap{max-width:1060px;margin:0 auto;padding:2.5rem 1.5rem;width:100%;}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.4rem;box-shadow:var(--sh);}
+.badge{display:inline-block;padding:.17rem .53rem;border-radius:20px;font-size:.64rem;font-weight:700;}
+.bgg{background:var(--glt);color:var(--g);}
+.bgs{background:var(--slt);color:var(--s2);}
+.bgn{background:var(--nlt);color:var(--n);}
+.bgt{background:var(--tlt);color:var(--t);}
+.bgx{background:var(--xlt);color:var(--x);}
+.btn{padding:.7rem 1.45rem;border-radius:var(--r);font-size:.85rem;font-weight:700;
+  cursor:pointer;border:none;transition:.2s;font-family:'DM Sans',sans-serif;}
+.bg2{background:var(--g);color:#fff;}.bg2:hover{background:var(--g2);transform:translateY(-1px);}
+.bs2{background:var(--s);color:#fff;}.bs2:hover{background:var(--s2);transform:translateY(-1px);}
+.bo{background:transparent;color:var(--n);border:2px solid var(--n);}.bo:hover{background:var(--nlt);}
+.btn:disabled{background:#ccc;color:#999;cursor:not-allowed;transform:none!important;}
+.fi2{margin-bottom:1rem;}
+.lb{display:block;font-size:.78rem;font-weight:600;color:var(--n);margin-bottom:.33rem;}
+.inp,.sel{width:100%;background:var(--cr);border:1.5px solid var(--bd2);color:var(--tx);
+  padding:.66rem .9rem;border-radius:var(--r);font-size:.85rem;font-family:'DM Sans',sans-serif;
+  transition:.2s;outline:none;}
+.inp:focus,.sel:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(26,92,56,.08);}
+.inp::placeholder{color:var(--tx3);}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:.95rem;}
+.dvd{display:flex;align-items:center;gap:.68rem;margin:.85rem 0;color:var(--tx3);font-size:.72rem;}
+.dvd::before,.dvd::after{content:'';flex:1;height:1px;background:var(--bd);}
+.gsbar{background:var(--n2);padding:.42rem 2rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;flex-shrink:0;}
+.gsi{display:flex;align-items:center;gap:.32rem;font-size:.65rem;color:rgba(255,255,255,.52);}
+.gsd{width:4px;height:4px;border-radius:50%;background:var(--s);}
+#toast{position:fixed;bottom:1.3rem;right:1.3rem;background:var(--n2);
+  border:2px solid var(--s);border-radius:var(--r);padding:.82rem 1.15rem;
+  max-width:275px;z-index:9999;display:none;box-shadow:var(--sh2);}
+#toast.on{display:block;animation:fu .3s ease;}
+.tt{font-size:.78rem;font-weight:700;color:var(--s);margin-bottom:.17rem;}
+.tm{font-size:.71rem;color:rgba(255,255,255,.76);}
+
+/* ── ENTRY PAGE ── */
+#pg0{background:var(--n2);align-items:center;justify-content:center;position:relative;overflow:hidden;}
+#pg0::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(224,123,26,.02) 40px,rgba(224,123,26,.02) 80px);
+  pointer-events:none;}
+.tapall{position:fixed;inset:0;z-index:3;cursor:pointer;}
+.ec{background:rgba(255,255,255,.04);border:2px solid rgba(224,123,26,.4);
+  border-radius:24px;padding:2.5rem 2.7rem;max-width:540px;width:90%;
+  text-align:center;position:relative;z-index:10;backdrop-filter:blur(12px);}
+.spkr{width:92px;height:92px;border-radius:50%;background:rgba(224,123,26,.14);
+  border:2.5px solid var(--s);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.3rem;position:relative;animation:sp 2.2s ease-in-out infinite;}
+.spkr::before{content:'';position:absolute;inset:-13px;border-radius:50%;
+  border:1.5px solid rgba(224,123,26,.2);animation:sp 2.2s ease-in-out infinite .7s;}
+.spkr::after{content:'';position:absolute;inset:-26px;border-radius:50%;
+  border:1px solid rgba(224,123,26,.1);animation:sp 2.2s ease-in-out infinite 1.4s;}
+@keyframes sp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.avbox{background:rgba(224,123,26,.1);border:1.5px solid rgba(224,123,26,.32);
+  border-radius:11px;padding:.85rem 1.05rem;margin-bottom:1.3rem;
+  display:flex;align-items:flex-start;gap:.75rem;text-align:left;}
+.avww{flex-shrink:0;display:flex;flex-direction:column;gap:2px;margin-top:2px;}
+.avw{width:3px;border-radius:2px;background:var(--s);display:block;}
+.avw.a{animation:wv .65s ease-in-out infinite;}
+.avw:nth-child(1){height:4px}.avw:nth-child(2){height:10px}.avw:nth-child(3){height:16px}
+.avw:nth-child(4){height:7px}.avw:nth-child(5){height:13px}
+.avw.stop{animation:none!important;height:3px!important;}
+.avbtxt{font-size:.74rem;color:rgba(255,255,255,.8);line-height:1.58;}
+.avbtxt strong{color:var(--s);}
+.ec-h1{font-family:'Playfair Display',serif;font-size:1.72rem;color:#fff;margin-bottom:.48rem;line-height:1.2;}
+.ec-sub{color:rgba(255,255,255,.62);font-size:.84rem;line-height:1.68;margin-bottom:.62rem;}
+.ec-motto{color:var(--s);font-style:italic;font-size:.81rem;margin-bottom:1.7rem;
+  padding:.58rem .88rem;background:rgba(224,123,26,.07);border-left:3px solid var(--s);
+  border-radius:0 var(--r) var(--r) 0;text-align:left;}
+.emg{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1.15rem;}
+.em{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);
+  border-radius:11px;padding:.95rem .65rem;cursor:pointer;transition:.25s;text-align:center;}
+.em:hover,.em:focus{border-color:var(--s);background:rgba(224,123,26,.1);outline:none;}
+.emi{font-size:1.65rem;margin-bottom:.35rem;}
+.emt{font-size:.76rem;font-weight:700;color:#fff;margin-bottom:.17rem;}
+.emd{font-size:.62rem;color:rgba(255,255,255,.47);}
+.emk{display:inline-block;margin-top:.3rem;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.17);border-radius:4px;padding:.07rem .38rem;
+  font-size:.57rem;color:var(--s);font-weight:700;}
+.vib-hint{background:rgba(29,122,107,.15);border:1px solid rgba(29,122,107,.35);
+  border-radius:8px;padding:.48rem .72rem;font-size:.69rem;color:rgba(255,255,255,.68);
+  margin-bottom:.88rem;display:flex;align-items:center;gap:.45rem;}
+.wcn{font-size:.6rem;color:rgba(255,255,255,.3);margin-top:.75rem;text-align:center;}
+.vind{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);
+  background:var(--n);border:2px solid var(--g3);border-radius:40px;
+  padding:.58rem 1.35rem;display:none;align-items:center;gap:.62rem;z-index:300;}
+.vind.on{display:flex;}
+.vdot{width:7px;height:7px;border-radius:50%;background:var(--x);animation:bl 1s infinite;}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ── LANDING ── */
+.hero{background:var(--n2);padding:4.5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--s) 33.3%,#fff 33.3%,#fff 66.6%,var(--g) 66.6%);}
+.htag{display:inline-flex;align-items:center;gap:.43rem;background:rgba(224,123,26,.12);
+  border:1px solid rgba(224,123,26,.3);color:var(--s);padding:.33rem .88rem;
+  border-radius:40px;font-size:.67rem;font-weight:700;margin-bottom:1.65rem;letter-spacing:.05em;}
+.htd{width:5px;height:5px;border-radius:50%;background:var(--s);animation:bl 2s infinite;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.9rem);
+  color:#fff;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.05rem;}
+.hg{color:var(--g3);}.hs{color:var(--s);}
+.hero-sub{font-size:.95rem;color:rgba(255,255,255,.68);max-width:540px;margin:0 auto 1.35rem;
+  line-height:1.72;font-weight:300;}
+.hero-motto{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;
+  color:var(--s);margin-bottom:2.2rem;display:inline-block;
+  padding:.58rem 1.05rem;background:rgba(224,123,26,.08);border:1px solid rgba(224,123,26,.2);border-radius:var(--r);}
+.hbtns{display:flex;gap:.82rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem;}
+.sstrip{display:flex;border:2px solid rgba(255,255,255,.1);border-radius:var(--r2);
+  overflow:hidden;max-width:660px;margin:0 auto;background:rgba(255,255,255,.04);}
+.st{padding:1.1rem 1.75rem;text-align:center;border-right:1px solid rgba(255,255,255,.1);flex:1;}
+.st:last-child{border-right:none;}
+.stn{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:800;display:block;}
+.stl{font-size:.61rem;color:rgba(255,255,255,.46);margin-top:.1rem;text-transform:uppercase;letter-spacing:.05em;}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.05rem;margin:2.2rem 0;}
+.feat{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r2);
+  padding:1.45rem;transition:.25s;border-top:4px solid var(--g);}
+.feat:nth-child(2n){border-top-color:var(--s);}
+.feat:nth-child(3n){border-top-color:var(--n);}
+.feat:hover{transform:translateY(-3px);box-shadow:var(--sh2);}
+.fic{font-size:1.85rem;margin-bottom:.82rem;}
+.ftt{font-family:'Playfair Display',serif;font-size:.96rem;color:var(--n2);margin-bottom:.43rem;}
+.fde{font-size:.77rem;color:var(--tx2);line-height:1.63;}
+.gsec{background:var(--n2);padding:2.7rem 2rem;}
+.gcg{display:grid;grid-template-columns:repeat(4,1fr);gap:.88rem;margin-top:1.35rem;}
+.gc{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:1.05rem;text-align:center;transition:.2s;}
+.gc:hover{border-color:var(--s);}
+.gci{font-size:1.65rem;margin-bottom:.52rem;}
+.gcn{font-size:.78rem;font-weight:700;color:#fff;margin-bottom:.18rem;}
+.gcd{font-size:.67rem;color:rgba(255,255,255,.46);}
+
+/* ── FORM PAGES ── */
+.cw{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;}
+.cbox{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r2);
+  padding:2.3rem;width:100%;max-width:500px;box-shadow:var(--sh2);}
+.cbox.wide{max-width:700px;}
+.agov{font-size:.65rem;color:var(--tx2);text-align:center;margin-bottom:1.1rem;
+  padding:.42rem;background:var(--glt);border-radius:7px;border:1px solid rgba(26,92,56,.18);}
+.atabs{display:flex;background:var(--bg);border-radius:8px;padding:.27rem;margin-bottom:1.7rem;
+  border:1.5px solid var(--bd);}
+.atab{flex:1;padding:.48rem;border-radius:7px;border:none;background:transparent;
+  color:var(--tx3);font-size:.81rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.atab.on{background:var(--g);color:#fff;}
+.af{display:none;}.af.on{display:block;}
+.sbtn{width:100%;padding:.7rem;border-radius:var(--r);background:var(--card);
+  border:1.5px solid var(--bd);color:var(--tx);font-size:.84rem;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;
+  justify-content:center;gap:.52rem;transition:.2s;margin-bottom:.72rem;}
+.sbtn:hover{border-color:var(--g3);background:var(--glt);}
+.pww{height:4px;border-radius:3px;background:var(--bd);margin-top:.36rem;overflow:hidden;}
+.pwb{height:100%;border-radius:3px;transition:width .3s,background .3s;width:0;}
+.conbox{background:var(--glt);border:1.5px solid rgba(26,92,56,.17);border-radius:var(--r);padding:.82rem;margin-bottom:.72rem;}
+.crow{display:flex;gap:.62rem;align-items:flex-start;margin-bottom:.48rem;}
+.crow:last-child{margin-bottom:0;}
+.crow input{margin-top:3px;accent-color:var(--g);flex-shrink:0;}
+.crow label{font-size:.7rem;color:var(--tx2);line-height:1.48;}
+.dpdpn{font-size:.64rem;color:var(--tx3);text-align:center;margin-top:.72rem;
+  padding:.42rem;border:1px solid var(--bd);border-radius:7px;background:var(--nlt);}
+.sttr{display:flex;align-items:center;gap:.36rem;margin-bottom:1.7rem;}
+.sn2{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.67rem;font-weight:700;flex-shrink:0;border:2px solid var(--bd2);}
+.sn2.d{background:var(--g);border-color:var(--g);color:#fff;}
+.sn2.a{background:var(--s);border-color:var(--s);color:#fff;}
+.sn2.t{background:var(--bg);color:var(--tx3);}
+.sl2{flex:1;height:2px;background:var(--bd);}
+.sl2.d{background:var(--g);}
+.avg{display:flex;gap:.52rem;flex-wrap:wrap;margin-top:.42rem;}
+.av{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--bd2);font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;}
+.av:hover,.av.s{border-color:var(--g);transform:scale(1.1);}
+.lpg{display:flex;gap:.42rem;flex-wrap:wrap;margin-top:.42rem;}
+.lpo{padding:.36rem .75rem;border-radius:7px;border:1.5px solid var(--bd2);color:var(--tx2);
+  font-size:.74rem;font-weight:600;cursor:pointer;transition:.2s;background:var(--cr);}
+.lpo:hover,.lpo.s{border-color:var(--g);color:var(--g);background:var(--glt);}
+.dpg{display:flex;gap:.62rem;flex-wrap:wrap;margin-top:.42rem;}
+.dpo{display:flex;flex-direction:column;align-items:center;gap:.26rem;padding:.75rem .82rem;
+  border-radius:9px;border:1.5px solid var(--bd2);cursor:pointer;transition:.2s;
+  background:var(--cr);min-width:70px;}
+.dpo:hover,.dpo.s{border-color:var(--s);background:var(--slt);}
+.dpoi{font-size:1.3rem;}
+.dpol{font-size:.65rem;color:var(--tx3);font-weight:600;}
+.dpo.s .dpol{color:var(--s2);}
+
+/* ── SUBJECT PAGE ── */
+.subj-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:1.2rem 0;}
+.sc{background:var(--cr);border:2px solid var(--bd2);border-radius:var(--r2);
+  padding:1.3rem;cursor:pointer;transition:.25s;text-align:center;}
+.sc:hover{border-color:var(--g3);transform:translateY(-2px);}
+.sc.s{border-color:var(--g);background:var(--glt);}
+.sci{font-size:2.2rem;margin-bottom:.65rem;}
+.scn{font-family:'Playfair Display',serif;font-size:.92rem;color:var(--n2);margin-bottom:.25rem;}
+.scd{font-size:.68rem;color:var(--tx3);}
+.tpg{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:.85rem 0;}
+.tp{background:var(--cr);border:1.5px solid var(--bd2);border-radius:var(--r);
+  padding:.74rem .9rem;cursor:pointer;transition:.2s;font-size:.78rem;color:var(--tx);
+  display:flex;align-items:center;gap:.52rem;}
+.tp:hover{border-color:var(--s);background:var(--slt);}
+.tp.s{border-color:var(--s);background:var(--slt);color:var(--s2);font-weight:600;}
+.tpi{font-size:1.1rem;flex-shrink:0;}
+.lvlg{display:flex;gap:.6rem;margin:.85rem 0;flex-wrap:wrap;}
+.lvl{padding:.48rem .95rem;border-radius:7px;border:1.5px solid var(--bd2);
+  font-size:.76rem;font-weight:600;cursor:pointer;transition:.2s;background:var(--cr);color:var(--tx2);}
+.lvl:hover,.lvl.s{border-color:var(--n);background:var(--nlt);color:var(--n);}
+.grdg{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.42rem;}
+.grd{padding:.38rem .75rem;border-radius:7px;border:1.5px solid var(--bd2);
+  font-size:.76rem;font-weight:600;cursor:pointer;transition:.2s;background:var(--cr);color:var(--tx2);}
+.grd:hover,.grd.s{border-color:var(--g);color:var(--g);background:var(--glt);}
+.custom-topic-row{display:flex;gap:.6rem;align-items:center;margin:.6rem 0;}
+.custom-topic-row .inp{flex:1;}
+
+/* ── ASSESSMENT ── */
+.asshdr{background:var(--n2);padding:.88rem 2rem;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;border-bottom:3px solid var(--s);}
+.asshdr h3{font-family:'Playfair Display',serif;font-size:1.02rem;color:#fff;}
+.asshdr p{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:.08rem;}
+.apbar{display:flex;align-items:center;gap:.26rem;}
+.apd{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.66rem;font-weight:700;transition:.3s;border:2px solid rgba(255,255,255,.17);color:rgba(255,255,255,.4);}
+.apd.d{background:var(--g);border-color:var(--g);color:#fff;}
+.apd.a{background:var(--s);border-color:var(--s);color:#fff;}
+.apl{width:17px;height:2px;background:rgba(255,255,255,.12);}
+.apl.d{background:var(--g);}
+.assbody{flex:1;overflow-y:auto;background:var(--bg);}
+.twrap{max-width:860px;margin:0 auto;padding:1.7rem 1.4rem;}
+.assl{display:grid;grid-template-columns:1fr 285px;gap:1.3rem;}
+
+/* ── LIVE FINGERPRINT ── */
+.fpl{background:var(--card);border:2px solid var(--bd);border-radius:var(--r2);
+  padding:1.3rem;box-shadow:var(--sh);position:sticky;top:1rem;align-self:start;}
+.fpl-t{font-family:'Playfair Display',serif;font-size:.92rem;color:var(--n2);margin-bottom:.27rem;}
+.fpl-s{font-size:.68rem;color:var(--tx3);margin-bottom:.95rem;}
+.conf-w{padding:.55rem .75rem;background:var(--glt);border-radius:var(--r);
+  border:1px solid rgba(26,92,56,.13);margin-bottom:.95rem;}
+.conf-l{font-size:.68rem;color:var(--tx2);}
+.conf-v{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;color:var(--g);}
+.conf-bar{height:5px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:.28rem;}
+.conf-fi{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--x),var(--s),var(--g));
+  transition:width .8s ease;width:0;}
+.dim-r{display:flex;align-items:center;gap:.55rem;margin-bottom:.55rem;}
+.dim-nm{font-size:.68rem;color:var(--tx2);width:95px;flex-shrink:0;line-height:1.3;}
+.dim-tr{flex:1;height:6px;background:var(--bd);border-radius:4px;overflow:hidden;}
+.dim-fi{height:100%;border-radius:4px;transition:width .9s ease;width:0;}
+.dim-vl{font-size:.66rem;font-weight:700;width:26px;text-align:right;}
+.ta-box{margin-top:1rem;padding:.8rem;background:var(--glt);
+  border:1.5px solid rgba(26,92,56,.18);border-radius:var(--r);}
+.ta-box.hidden{display:none;}
+.ta-lbl{font-size:.6rem;font-weight:700;color:var(--g);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.26rem;}
+.ta-name{font-size:.87rem;font-weight:700;color:var(--n2);margin-bottom:.17rem;}
+.ta-desc{font-size:.68rem;color:var(--tx2);}
+
+/* ── TASK CARDS ── */
+.tcard{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r2);
+  padding:1.9rem;box-shadow:var(--sh);position:relative;}
+.tcard::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:5px 0 0 5px;}
+.tcard.gn::before{background:var(--g);}
+.tcard.sf::before{background:var(--s);}
+.tcard.nv::before{background:var(--n);}
+.tcard.tl::before{background:var(--t);}
+.tcard.tr::before{background:var(--x);}
+.ppill{font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:.17rem .58rem;border-radius:20px;display:inline-block;margin-bottom:.58rem;}
+.pp-a{background:var(--tlt);color:var(--t);}
+.pp-t{background:var(--glt);color:var(--g);}
+.pp-q{background:var(--slt);color:var(--s2);}
+.pp-f{background:var(--nlt);color:var(--n);}
+.tc-title{font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--n2);
+  margin-bottom:1.15rem;line-height:1.33;}
+.ai-row{display:flex;align-items:flex-start;gap:.82rem;margin-bottom:1.05rem;}
+.ai-av{width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--g),var(--g2));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:.88rem;flex-shrink:0;font-weight:700;}
+.ai-bub{background:var(--nlt);border:1.5px solid rgba(26,44,90,.09);
+  border-radius:3px 13px 13px 13px;padding:1rem 1.2rem;
+  font-size:.84rem;line-height:1.76;color:var(--tx);flex:1;}
+.ai-bub strong{color:var(--n2);}
+.hl{color:var(--g);font-weight:600;}
+.rbtn{display:flex;align-items:center;gap:.62rem;background:var(--slt);
+  border:1.5px solid rgba(224,123,26,.28);border-radius:var(--r);
+  padding:.6rem .9rem;cursor:pointer;margin-bottom:.9rem;
+  font-size:.75rem;color:var(--s2);font-family:'DM Sans',sans-serif;
+  font-weight:600;transition:.2s;width:100%;}
+.rbtn:hover{border-color:var(--s);}
+.rb-wv{display:flex;align-items:center;gap:2px;height:13px;}
+.rbw{width:2.5px;border-radius:2px;background:var(--s);}
+.rbw.a{animation:wv .65s ease-in-out infinite;}
+.rbw:nth-child(1){height:3px}.rbw:nth-child(2){height:9px}.rbw:nth-child(3){height:13px}
+.rbw:nth-child(4){height:5px}.rbw:nth-child(5){height:10px}
+.rbw.p{animation-play-state:paused;height:3px!important;}
+.q-lbl{font-size:.7rem;font-weight:700;color:var(--s2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.55rem;}
+.q-txt{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--n2);margin-bottom:1.05rem;line-height:1.36;}
+.pic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;}
+.pic-opt{background:var(--cr);border:2px solid var(--bd2);border-radius:var(--r);
+  padding:.85rem;cursor:pointer;transition:.2s;text-align:center;}
+.pic-opt:hover{border-color:var(--g3);background:var(--glt);}
+.pic-opt.correct{border-color:var(--g);background:var(--glt);}
+.pic-opt.wrong{border-color:var(--x);background:var(--xlt);}
+.pic-e{font-size:2.4rem;margin-bottom:.45rem;}
+.pic-l{font-size:.78rem;font-weight:600;color:var(--tx2);}
+.rhy-d{display:flex;gap:.55rem;justify-content:center;margin:.85rem 0;
+  padding:.9rem;background:var(--nlt);border-radius:var(--r);flex-wrap:wrap;}
+.beat{width:38px;height:38px;border-radius:50%;border:2px solid var(--bd2);
+  display:flex;align-items:center;justify-content:center;font-size:.62rem;
+  color:var(--tx3);transition:.15s;flex-shrink:0;}
+.beat.lit{background:var(--s);border-color:var(--s);color:#fff;transform:scale(1.2);}
+.beat.done{background:var(--g);border-color:var(--g);color:#fff;}
+.tap-btn{width:100%;padding:1.1rem;border-radius:var(--r);background:var(--slt);
+  border:2px solid var(--s);font-size:1.05rem;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;color:var(--s2);transition:.15s;margin:.65rem 0;}
+.tap-btn:active{transform:scale(.97);background:rgba(224,123,26,.2);}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:.62rem;}
+.opts1{display:flex;flex-direction:column;gap:.52rem;}
+.opt{background:var(--cr);border:1.5px solid var(--bd2);border-radius:var(--r);
+  padding:.76rem .9rem;color:var(--tx);font-size:.81rem;font-weight:500;cursor:pointer;
+  transition:.2s;text-align:left;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;gap:.62rem;}
+.opt:hover{border-color:var(--g3);background:var(--glt);}
+.opt.correct{border-color:var(--g);background:var(--glt);}
+.opt.wrong{border-color:var(--x);background:var(--xlt);}
+.oi{width:24px;height:24px;border-radius:5px;background:var(--bd);
+  display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0;}
+.opt.correct .oi{background:var(--g);color:#fff;}
+.opt.wrong .oi{background:var(--x);color:#fff;}
+.ifb{margin-top:.72rem;padding:.82rem 1rem;border-radius:var(--r);
+  font-size:.8rem;display:none;line-height:1.58;}
+.ifb.c{background:var(--glt);border:1.5px solid rgba(26,92,56,.17);color:var(--g);}
+.ifb.w{background:var(--xlt);border:1.5px solid rgba(181,69,27,.17);color:var(--x);}
+.ifb.fp{background:var(--nlt);border:1.5px solid rgba(26,44,90,.17);color:var(--n);}
+.ifb.on{display:block;}
+.nbtn{width:100%;padding:.82rem;border-radius:var(--r);background:var(--g);color:#fff;
+  font-size:.88rem;font-weight:700;border:none;cursor:pointer;transition:.2s;
+  margin-top:.77rem;font-family:'DM Sans',sans-serif;}
+.nbtn:hover{background:var(--g2);}
+.nbtn:disabled{background:#ccc;color:#999;cursor:not-allowed;}
+.fun-card{background:var(--slt);border:2px solid rgba(224,123,26,.3);border-radius:var(--r2);
+  padding:1.6rem;text-align:center;margin-bottom:1rem;}
+
+/* ── AI TEACHER 5-PART SESSION ── */
+.sess-lay{flex:1;display:grid;grid-template-columns:255px 1fr;overflow:hidden;}
+.sbar{background:var(--n2);overflow-y:auto;padding:1.2rem;}
+.sbt{font-size:.61rem;font-weight:700;color:rgba(255,255,255,.36);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.88rem;border-bottom:1px solid rgba(255,255,255,.07);
+  padding-bottom:.43rem;}
+.lc{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);
+  border-radius:var(--r);padding:1.02rem;margin-bottom:.72rem;cursor:pointer;transition:.2s;}
+.lc:hover{border-color:rgba(224,123,26,.36);}
+.lc.on{border-color:var(--s);background:rgba(224,123,26,.09);}
+.lct{display:flex;align-items:center;gap:.62rem;margin-bottom:.52rem;}
+.lcav{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:.88rem;flex-shrink:0;}
+.lcn{font-size:.86rem;font-weight:700;color:#fff;}
+.lcs{font-size:.66rem;color:rgba(255,255,255,.46);margin-top:.07rem;}
+.lcbd{display:flex;gap:.28rem;flex-wrap:wrap;}
+.lcb{font-size:.58rem;padding:.14rem .46rem;border-radius:20px;font-weight:700;}
+.sbx{margin-top:1.05rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r);padding:.82rem;}
+.sbr{display:flex;justify-content:space-between;margin-bottom:.36rem;}
+.sbr:last-child{margin-bottom:0;}
+.sbk{font-size:.68rem;color:rgba(255,255,255,.43);}
+.sbv{font-size:.68rem;font-weight:700;color:#fff;}
+.sparts{display:flex;gap:.42rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.spart{display:flex;align-items:center;gap:.38rem;padding:.36rem .72rem;
+  border-radius:20px;font-size:.68rem;font-weight:700;border:1.5px solid var(--bd);
+  background:var(--card);color:var(--tx3);cursor:pointer;transition:.2s;}
+.spart.active{background:var(--s);border-color:var(--s);color:#fff;}
+.spart.done{background:var(--glt);border-color:var(--g3);color:var(--g);}
+.smain{overflow-y:auto;padding:1.65rem;background:var(--bg);}
+.part-card{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r2);
+  padding:1.7rem;box-shadow:var(--sh);margin-bottom:1.1rem;}
+.ph{display:flex;align-items:center;gap:.75rem;margin-bottom:1.05rem;
+  padding-bottom:.95rem;border-bottom:1.5px solid var(--bd);}
+.phav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1rem;}
+.phn{font-size:.84rem;font-weight:700;color:var(--n2);}
+.phs{font-size:.68rem;color:var(--tx3);}
+.abub{background:var(--nlt);border:1.5px solid rgba(26,44,90,.09);
+  border-radius:3px 13px 13px 13px;padding:1.05rem 1.25rem;font-size:.84rem;
+  line-height:1.73;color:var(--tx);margin-bottom:1rem;}
+.mood-g{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0;flex-wrap:wrap;}
+.mood{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--bd2);
+  font-size:1.8rem;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;}
+.mood:hover,.mood.s{border-color:var(--s);transform:scale(1.12);background:var(--slt);}
+.qq{font-size:.92rem;font-weight:700;color:var(--n2);margin-bottom:.85rem;}
+.qopt{background:var(--cr);border:1.5px solid var(--bd2);border-radius:var(--r);
+  padding:.76rem .92rem;cursor:pointer;transition:.2s;font-size:.81rem;color:var(--tx);
+  display:flex;align-items:center;gap:.62rem;font-family:'DM Sans',sans-serif;margin-bottom:.46rem;}
+.qopt:hover{border-color:var(--g3);background:var(--glt);}
+.qopt.correct{border-color:var(--g);background:var(--glt);}
+.qopt.wrong{border-color:var(--x);background:var(--xlt);}
+.qrad{width:15px;height:15px;border-radius:50%;border:2px solid var(--bd2);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.65rem;}
+.qopt.correct .qrad{border-color:var(--g);background:var(--g);color:#fff;}
+.qopt.wrong .qrad{border-color:var(--x);background:var(--x);color:#fff;}
+.fb{background:var(--glt);border:1.5px solid rgba(26,92,56,.2);border-radius:var(--r);
+  padding:.82rem;font-size:.81rem;color:var(--g);margin-top:.82rem;display:none;}
+.fb.on{display:block;}
+.cel-card{text-align:center;padding:1.4rem;background:var(--glt);border-radius:var(--r2);border:2px solid var(--g3);}
+.cel-e{font-size:3rem;margin-bottom:.6rem;}
+.cel-t{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--n2);margin-bottom:.4rem;}
+.cel-s{font-size:.82rem;color:var(--tx2);margin-bottom:1rem;}
+.bdg-row{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin:.85rem 0;}
+.bdg{text-align:center;}
+.bdgi{font-size:1.4rem;}
+.bdgl{font-size:.63rem;font-weight:700;color:var(--s2);margin-top:.17rem;}
+
+/* ── FEEDBACK + PARENT ── */
+.fbw{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;}
+.fbbox{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r2);
+  padding:2.3rem;width:100%;max-width:640px;box-shadow:var(--sh2);}
+.fb-sc{text-align:center;padding:1.3rem;background:var(--glt);
+  border-radius:var(--r2);margin-bottom:1.2rem;border:2px solid var(--g3);}
+.fb-num{font-family:'Playfair Display',serif;font-size:3.3rem;font-weight:800;
+  color:var(--g);display:block;line-height:1;}
+.fb-lb{font-size:.8rem;color:var(--tx2);margin-top:.28rem;}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.15rem;}
+.fbi{background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r);padding:.9rem;}
+.fbi-t{font-size:.66rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.28rem;}
+.fbi-v{font-size:1.2rem;font-weight:700;font-family:'Playfair Display',serif;}
+.fp-sum{background:var(--nlt);border:1.5px solid rgba(26,44,90,.13);border-radius:var(--r);padding:1.05rem;margin-bottom:1.15rem;}
+.fps-t{font-size:.73rem;font-weight:700;color:var(--n);margin-bottom:.75rem;}
+.qi{display:flex;align-items:flex-start;gap:.65rem;padding:.62rem;
+  border-radius:var(--r);margin-bottom:.42rem;border:1.5px solid var(--bd);}
+.qi.c{background:var(--glt);border-color:rgba(26,92,56,.17);}
+.qi.w{background:var(--xlt);border-color:rgba(181,69,27,.17);}
+.qi.f{background:var(--nlt);border-color:rgba(26,44,90,.17);}
+.qi-ic{font-size:.98rem;flex-shrink:0;margin-top:1px;}
+.qi-tx{font-size:.76rem;color:var(--tx);line-height:1.48;}
+.qi-an{font-size:.7rem;font-weight:600;margin-top:.17rem;}
+.qi.c .qi-an{color:var(--g);}.qi.w .qi-an{color:var(--x);}.qi.f .qi-an{color:var(--n);}
+.stars{display:flex;gap:.42rem;justify-content:center;margin:.85rem 0;}
+.star{font-size:1.85rem;cursor:pointer;transition:.2s;opacity:.32;}
+.star:hover,.star.on{opacity:1;transform:scale(1.1);}
+.fbtxt{width:100%;background:var(--cr);border:1.5px solid var(--bd2);border-radius:var(--r);
+  padding:.68rem;font-size:.81rem;font-family:'DM Sans',sans-serif;
+  resize:vertical;min-height:62px;outline:none;}
+.fbtxt:focus{border-color:var(--g);}
+.dhdr{background:var(--n2);padding:1.35rem 2rem;border-bottom:3px solid var(--s);flex-shrink:0;}
+.dhdr h2{font-family:'Playfair Display',serif;color:#fff;font-size:1.32rem;}
+.dhdr p{color:rgba(255,255,255,.5);font-size:.77rem;margin-top:.13rem;}
+.dbody{flex:1;overflow-y:auto;}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:.92rem;margin-bottom:1.6rem;}
+.met{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);
+  padding:1.15rem;border-top:4px solid var(--g);box-shadow:var(--sh);}
+.met.s{border-top-color:var(--s);}.met.n{border-top-color:var(--n);}.met.t{border-top-color:var(--t);}
+.mv{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:800;margin-bottom:.2rem;}
+.ml{font-size:.65rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;}
+.md{font-size:.67rem;color:var(--g);margin-top:.27rem;font-weight:600;}
+.tc2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;}
+.ch{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.25rem;box-shadow:var(--sh);}
+.cht{font-size:.83rem;font-weight:600;color:var(--n2);margin-bottom:1rem;}
+.bc{display:flex;flex-direction:column;gap:.52rem;}
+.br{display:flex;align-items:center;gap:.62rem;}
+.bn3{font-size:.68rem;color:var(--tx3);width:70px;flex-shrink:0;text-align:right;}
+.bt2{flex:1;height:8px;background:var(--bd);border-radius:4px;overflow:hidden;}
+.bf{height:100%;border-radius:4px;transition:width 1.5s ease;width:0;}
+.bv{font-size:.68rem;font-weight:700;width:27px;color:var(--tx2);}
+.tlc{height:82px;display:flex;align-items:flex-end;gap:5px;padding-bottom:18px;}
+.tbar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--g2),var(--g3));
+  position:relative;transition:height 1s ease;min-height:3px;}
+.tbarl{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  font-size:.55rem;color:var(--tx3);white-space:nowrap;}
+.abx{background:var(--xlt);border:2px solid rgba(181,69,27,.26);border-radius:var(--r);
+  padding:1rem;margin-bottom:1.05rem;}
+.abx h4{font-size:.81rem;font-weight:700;color:var(--x);margin-bottom:.26rem;}
+.abx p{font-size:.74rem;color:var(--tx2);line-height:1.53;}
+.rev-card{background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r);padding:1rem;margin-bottom:.7rem;}
+.rev-st{color:var(--s);font-size:.88rem;margin-bottom:.3rem;}
+.rev-nm{font-size:.78rem;font-weight:700;color:var(--n2);margin-bottom:.2rem;}
+.rev-tx{font-size:.75rem;color:var(--tx2);line-height:1.55;}
+.rev-dt{font-size:.65rem;color:var(--tx3);margin-top:.3rem;}
+table{width:100%;border-collapse:collapse;}
+th{padding:.62rem 1rem;font-size:.63rem;font-weight:700;color:var(--tx3);
+  text-transform:uppercase;letter-spacing:.05em;text-align:left;
+  background:var(--bg);border-bottom:2px solid var(--bd);}
+td{padding:.75rem 1rem;font-size:.78rem;border-bottom:1px solid var(--bd);color:var(--tx2);}
+tr:hover td{background:var(--glt);}
+.sta{font-size:.64rem;padding:.17rem .52rem;border-radius:20px;font-weight:700;}
+.sg{background:var(--glt);color:var(--g);}
+.ss2{background:var(--slt);color:var(--s2);}
+.sx{background:var(--xlt);color:var(--x);}
+.tbw{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--sh);margin-bottom:1.25rem;}
+.tbhd{padding:.92rem 1.15rem;border-bottom:1.5px solid var(--bd);font-size:.83rem;
+  font-weight:700;color:var(--n2);background:var(--cr);}
+.cr2{display:flex;align-items:center;gap:.43rem;}
+.cft{flex:1;height:5px;background:var(--bd);border-radius:3px;overflow:hidden;}
+.cff{height:100%;border-radius:3px;}
+
+@media(max-width:860px){
+  .assl,.sess-lay{grid-template-columns:1fr;}
+  .fpl,.sbar{display:none;}
+  .fg,.gcg{grid-template-columns:1fr;}
+  .mg{grid-template-columns:1fr 1fr;}
+  .tc2{grid-template-columns:1fr;}
+  .r2{grid-template-columns:1fr;}
+  .opts2,.pic-grid{grid-template-columns:1fr;}
+  .emg,.subj-g{grid-template-columns:1fr;}
+  .sstrip{flex-wrap:wrap;}
+  .fb-grid{grid-template-columns:1fr;}
+}
+body.hc{--bg:#000;--card:#111;--cr:#1a1a1a;--bd:#444;--bd2:#555;--tx:#fff;--tx2:#ddd;}
+body.large{font-size:108%;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="mn" id="mnav" style="display:none">
+  <div class="logo" onclick="G(1)">ज्ञानसेतु <span class="dot">GyanSetu</span><span class="gtag">INDIA GOVT</span></div>
+  <div class="nr">
+    <select class="lsel" id="lsel" onchange="setLang(this.value)" aria-label="Select language">
+      <option value="en">🇮🇳 English</option>
+      <option value="hi">हिन्दी</option><option value="mr">मराठी</option>
+      <option value="ta">தமிழ்</option><option value="te">తెలుగు</option>
+      <option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
+      <option value="gu">ગુજરાતી</option><option value="bn">বাংলা</option>
+      <option value="pa">ਪੰਜਾਬੀ</option><option value="od">ଓଡ଼ିଆ</option>
+      <option value="as">অসমীয়া</option><option value="ur">اردو</option>
+      <option value="ks">कॉशुर</option><option value="sd">سنڌي</option>
+      <option value="ne">नेपाली</option><option value="sa">संस्कृत</option>
+      <option value="ko">कोंकणी</option><option value="ma">মণিপুরী</option>
+      <option value="bo">बोड़ो</option><option value="do">डोगरी</option>
+      <option value="mai">मैथिली</option><option value="isl">🤟 ISL</option>
+    </select>
+    <button class="nl" onclick="G(1)">Home</button>
+    <button class="nl" onclick="G(4)">Learn</button>
+    <button class="nl" onclick="G(7)">AI Teacher</button>
+    <button class="nl" onclick="G(8)">Dashboard</button>
+    <div class="a11bar">
+      <button class="a11" id="bAu" onclick="togAu()" title="Toggle audio narration">🔊</button>
+      <button class="a11" id="bLoud" onclick="togLoud()" title="Loud mode — for noisy environments" style="font-size:.65rem;font-weight:700">📢</button>
+      <button class="a11" id="bHC" onclick="togHC()" title="High contrast">⬛</button>
+      <button class="a11" id="bLg" onclick="togLg()" title="Larger text">Aa</button>
+    </div>
+    <button class="nb" id="nli" onclick="G(2)" style="display:none">Log in</button>
+    <button class="nb p" id="nsu" onclick="G(2)" style="display:none">Sign up</button>
+    <button class="nb p" id="ndb" onclick="G(8)" style="display:none">Dashboard</button>
+    <button class="nb" id="nlo" onclick="logout()" style="display:none">Log out</button>
+  </div>
+</nav>
+
+<!-- PAGE 0: ENTRY -->
+<div class="pg on" id="pg0">
+  <div class="tapall" aria-hidden="true" onclick="entry('tap')"></div>
+  <nav style="background:var(--n2);border-bottom:3px solid var(--s);padding:.85rem 2rem;
+    display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20;flex-shrink:0;">
+    <div class="logo">ज्ञानसेतु <span class="dot">GyanSetu</span><span class="gtag">INDIA GOVT</span></div>
+    <select class="lsel" onchange="setLang(this.value);document.getElementById('lsel').value=this.value">
+      <option value="en">🇮🇳 English</option><option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option><option value="ta">தமிழ்</option>
+      <option value="te">తెలుగు</option><option value="bn">বাংলা</option>
+      <option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="isl">🤟 ISL</option>
+    </select>
+  </nav>
+  <div class="vstrip">
+    <div class="vsi">🔊</div>
+    <div class="vsws"><div class="vsw a"></div><div class="vsw a"></div><div class="vsw a"></div><div class="vsw a"></div><div class="vsw a"></div></div>
+    <div class="vstxt"><strong>Audio guide active</strong> — reading this screen aloud. The device also vibrated to confirm it is ready.</div>
+    <button class="vstop" onclick="stopSpk()">Stop</button>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;">
+    <div class="ec" role="main" aria-label="ज्ञानसेतु GyanSetu. Audio is playing. Tap anywhere, say START, or press any key.">
+      <div class="spkr" role="img" aria-label="Audio is playing"><span style="font-size:2.7rem">🔊</span></div>
+      <div class="avbox">
+        <div class="avww"><div class="avw a"></div><div class="avw a"></div><div class="avw a"></div><div class="avw a"></div><div class="avw a"></div></div>
+        <div class="avbtxt">
+          <strong>🔊 Now reading aloud:</strong> Hello! Welcome to ज्ञानसेतु GyanSetu. The device has vibrated to let you know the platform is ready. You can start in three ways — say the word START, tap anywhere on this screen, or press any key on your keyboard.
+        </div>
+      </div>
+      <div class="vib-hint">📳 Device vibrated 3 times — platform is ready</div>
+      <div class="ec-h1">Hello! Welcome to ज्ञानसेतु GyanSetu</div>
+      <div class="ec-sub">Works for every learner — the AI finds how YOU think and teaches in YOUR way. No labels. No categories.</div>
+      <div class="ec-motto">"You are not different — you are unique and special"</div>
+      <div class="emg">
+        <div class="em" tabindex="0" role="button" aria-label="Say the word START aloud" onclick="entry('voice')" onkeydown="if(event.key==='Enter')entry('voice')">
+          <div class="emi">🎤</div><div class="emt">Voice</div><div class="emd">Say "START"</div><div class="emk">SAY START</div>
+        </div>
+        <div class="em" tabindex="0" role="button" aria-label="Tap anywhere — the whole screen is one button" onclick="entry('tap')" onkeydown="if(event.key==='Enter')entry('tap')">
+          <div class="emi">👆</div><div class="emt">Tap</div><div class="emd">Whole screen = button</div><div class="emk">ONE TAP</div>
+        </div>
+        <div class="em" tabindex="0" role="button" aria-label="Press any key on your keyboard" onclick="entry('key')" onkeydown="if(event.key==='Enter')entry('key')">
+          <div class="emi">⌨️</div><div class="emt">Any Key</div><div class="emd">Keyboard / switch</div><div class="emk">ANY KEY</div>
+        </div>
+      </div>
+      <button class="btn bs2" style="width:100%;padding:.92rem;font-size:.9rem" onclick="entry('btn')">▶  Start My Learning Journey</button>
+      <div class="wcn">WCAG 2.1 AA · Audio guide · Vibration · Voice recognition · ISL · 22+ languages · DPDP 2023</div>
+    </div>
+  </div>
+  <div class="gsbar" style="justify-content:center">
+    <div class="gsi"><div class="gsd"></div>NEP 2020</div>
+    <div class="gsi"><div class="gsd"></div>DIKSHA API</div>
+    <div class="gsi"><div class="gsd"></div>Samagra Shiksha</div>
+    <div class="gsi"><div class="gsd"></div>DPDP 2023</div>
+    <div class="gsi"><div class="gsd"></div>WCAG 2.1 AA</div>
+    <div class="gsi"><div class="gsd"></div>Bhashini 22+ Languages</div>
+  </div>
+  <div class="vind" id="vind"><div class="vdot"></div><span style="font-size:.74rem;color:rgba(255,255,255,.85)">🎤 Listening for "START"...</span></div>
+</div>
+
+<!-- PAGE 1: LANDING -->
+<div class="pg" id="pg1">
+  <div class="hero">
+    <div class="htag"><div class="htd"></div>🇮🇳 NEP 2020 · DIKSHA · Samagra Shiksha · Bhashini · WCAG 2.1</div>
+    <h1>Every learner thinks<br><span class="hg">differently.</span><br><span class="hs">That's their superpower.</span></h1>
+    <p class="hero-sub">ज्ञानसेतु GyanSetu silently detects how you learn across 9 dimensions — then gives you a personal AI teacher who teaches YOUR topic in YOUR unique way.</p>
+    <div class="hero-motto">"You are not different — you are unique and special"</div>
+    <div class="hbtns">
+      <button class="btn bs2" onclick="G(2)">Get Started Free →</button>
+      <button class="btn" style="background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.26)" onclick="G(4)">Try Learning Demo</button>
+    </div>
+    <div class="sstrip">
+      <div class="st"><span class="stn" style="color:var(--x)">26M+</span><div class="stl">CWSN Learners</div></div>
+      <div class="st"><span class="stn" style="color:var(--s)">9</span><div class="stl">Learning Dimensions</div></div>
+      <div class="st"><span class="stn" style="color:var(--g3)">100%</span><div class="stl">Verified Content</div></div>
+      <div class="st"><span class="stn" style="color:var(--t)">22+</span><div class="stl">Indian Languages</div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div style="margin-bottom:1.3rem">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--n2);margin-bottom:.35rem">What makes ज्ञानसेतु GyanSetu different</h2>
+      <p style="color:var(--tx3);font-size:.86rem">Built for every learner — no labels, no categories</p>
+    </div>
+    <div class="fg">
+      <div class="feat"><div class="fic">🔊</div><div class="ftt">Audio Guide for All</div><div class="fde">Auto-reads every screen aloud. Device vibrates on startup. Whole screen = one tap. Works fully by sound — no visual required at any point.</div></div>
+      <div class="feat"><div class="fic">🧠</div><div class="ftt">9-Dimension Detection</div><div class="fde">5 micro-tasks first — sound, picture, rhythm, story, emotion. AI measures 8 signals per task: response time, retries, hover, hesitation, input method, accuracy, frustration, engagement.</div></div>
+      <div class="feat"><div class="fic">✏️</div><div class="ftt">Type Any Topic</div><div class="fde">Pick from preset topics OR type any topic you want — Gravity, Python, World War II, Cooking, anything. AI teaches it in YOUR detected style.</div></div>
+      <div class="feat"><div class="fic">📗</div><div class="ftt">AI Teaches Then Tests</div><div class="fde">AI explains the concept first in your style, then checks understanding. 5-part session: Welcome → Recall → Core lesson → Practice → Celebration.</div></div>
+      <div class="feat"><div class="fic">📊</div><div class="ftt">Live Fingerprint</div><div class="fde">Watch your 9-dimension fingerprint build in real time. Confidence grows from 40% on Day 1 to 95%+ by Week 3. AI teacher adjusts every session.</div></div>
+      <div class="feat"><div class="fic">👨‍👩‍👧</div><div class="ftt">Parent Dashboard</div><div class="fde">Full progress charts, crisis alerts, certificates, parent reviews, notes to AI teacher. Student submits feedback after every session.</div></div>
+    </div>
+  </div>
+  <div class="gsec">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.52rem;margin-bottom:.32rem">Government Integration</h2>
+      <p style="color:rgba(255,255,255,.52);font-size:.84rem;margin-bottom:0">Two-way partnership — we strengthen govt systems, govt validates ours</p>
+      <div class="gcg">
+        <div class="gc"><div class="gci">📚</div><div class="gcn">DIKSHA API</div><div class="gcd">NCERT · Open · Free</div></div>
+        <div class="gc"><div class="gci">📖</div><div class="gcn">Barkha Series</div><div class="gcd">40 booklets · ISL · Audio</div></div>
+        <div class="gc"><div class="gci">🏫</div><div class="gcn">Samarth App</div><div class="gcd">IEP sync · Educators</div></div>
+        <div class="gc"><div class="gci">📊</div><div class="gcn">UDISE+</div><div class="gcd">Student data · CWSN</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="gsbar" style="justify-content:center">
+    <div class="gsi"><div class="gsd"></div>₹3,500/child/year CWSN</div>
+    <div class="gsi"><div class="gsd"></div>AWS Mumbai</div>
+    <div class="gsi"><div class="gsd"></div>Bhashini 22+ Languages</div>
+    <div class="gsi"><div class="gsd"></div>WCAG 2.1 AA</div>
+  </div>
+</div>
+
+<!-- PAGE 2: AUTH -->
+<div class="pg" id="pg2">
+  <div class="cw"><div class="cbox">
+    <div class="agov">🏛️ NEP 2020 · Samagra Shiksha · DPDP Act 2023</div>
+    <div class="atabs">
+      <button class="atab on" onclick="swA('su',this)">Sign Up</button>
+      <button class="atab" onclick="swA('li',this)">Log In</button>
+    </div>
+    <div class="af on" id="fsu">
+      <h3 style="font-size:1.2rem;color:var(--n2);margin-bottom:.26rem">Create your account</h3>
+      <p style="color:var(--tx3);font-size:.78rem;margin-bottom:1.15rem">Free forever · DPDP 2023 compliant</p>
+      <button class="sbtn" onclick="sAuth()">🌐 Continue with Google</button>
+      <div class="dvd">or sign up with email</div>
+      <div class="r2">
+        <div class="fi2"><label class="lb">First Name</label><input class="inp" id="fn" type="text" placeholder="Arjun" required></div>
+        <div class="fi2"><label class="lb">Last Name</label><input class="inp" id="ln" type="text" placeholder="Kumar"></div>
+      </div>
+      <div class="fi2"><label class="lb">Email</label><input class="inp" id="em" type="email" placeholder="arjun@email.com" required></div>
+      <div class="fi2"><label class="lb">Password (min 8)</label>
+        <input class="inp" id="pw" type="password" placeholder="••••••••" oninput="chkPW(this.value)" required>
+        <div class="pww"><div class="pwb" id="pwb"></div></div>
+      </div>
+      <div class="conbox">
+        <div class="crow"><input type="checkbox" id="c1"><label for="c1">I agree to Terms &amp; Privacy Policy. ज्ञानसेतु GyanSetu uses learning behaviour data to personalise teaching.</label></div>
+        <div class="crow"><input type="checkbox" id="c2"><label for="c2">I provide parental consent under India's DPDP Act 2023 for my child's data.</label></div>
+      </div>
+      <button class="btn bg2" style="width:100%;padding:.85rem" onclick="doSU()">Create Account →</button>
+      <div class="dpdpn">🔒 Encrypted · India servers · No ads · No third-party sharing</div>
+    </div>
+    <div class="af" id="fli">
+      <h3 style="font-size:1.2rem;color:var(--n2);margin-bottom:.26rem">Welcome back</h3>
+      <p style="color:var(--tx3);font-size:.78rem;margin-bottom:1.15rem">Your AI teacher is waiting.</p>
+      <button class="sbtn" onclick="sAuth()">🌐 Continue with Google</button>
+      <div class="dvd">or log in with email</div>
+      <div class="fi2"><label class="lb">Email</label><input class="inp" id="lie" type="email" placeholder="your@email.com"></div>
+      <div class="fi2"><label class="lb" style="display:flex;justify-content:space-between"><span>Password</span><a style="color:var(--g);font-size:.71rem;cursor:pointer">Forgot?</a></label><input class="inp" id="lip" type="password" placeholder="••••••••"></div>
+      <button class="btn bg2" style="width:100%;padding:.85rem" onclick="doLI()">Log In →</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- PAGE 3: PERSONAL INFO -->
+<div class="pg" id="pg3">
+  <div class="cw"><div class="cbox">
+    <div class="sttr">
+      <div class="sn2 d">✓</div><div class="sl2 d"></div>
+      <div class="sn2 a">2</div><div class="sl2"></div>
+      <div class="sn2 t">3</div><div class="sl2"></div>
+      <div class="sn2 t">4</div>
+      <span style="margin-left:.48rem;font-size:.68rem;color:var(--tx3)">Step 2 of 4 — About your learner</span>
+    </div>
+    <h3 style="font-size:1.2rem;color:var(--n2);margin-bottom:.26rem">Tell us about your learner</h3>
+    <p style="color:var(--tx3);font-size:.78rem;margin-bottom:1.3rem">Helps personalise the AI teacher. All data is DPDP 2023 compliant.</p>
+    <div class="fi2"><label class="lb">Choose an avatar</label>
+      <div class="avg"><div class="av s" onclick="pAv(this,'🦁')">🦁</div><div class="av" onclick="pAv(this,'🐬')">🐬</div><div class="av" onclick="pAv(this,'🦋')">🦋</div><div class="av" onclick="pAv(this,'🐼')">🐼</div><div class="av" onclick="pAv(this,'🦅')">🦅</div><div class="av" onclick="pAv(this,'🌟')">🌟</div></div>
+    </div>
+    <div class="r2">
+      <div class="fi2"><label class="lb">Name</label><input class="inp" id="cin" type="text" placeholder="Arjun" required></div>
+      <div class="fi2"><label class="lb">Age</label>
+        <select class="sel" id="cia">
+          <option value="">Select age</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+          <option>10</option><option>11</option><option>12</option><option>13</option><option>14</option>
+          <option>15</option><option>16</option><option>17</option><option>18</option><option>19</option>
+          <option>20</option><option>21</option><option>22</option><option>23</option><option>24</option>
+          <option>25</option><option value="26-30">26–30</option>
+          <option value="31-40">31–40</option><option value="40+">40+</option>
+        </select>
+      </div>
+    </div>
+    <div class="r2">
+      <div class="fi2"><label class="lb">Parent / Guardian</label><input class="inp" id="par" type="text" placeholder="Rajesh Kumar"></div>
+      <div class="fi2"><label class="lb">City, State</label><input class="inp" id="cit" type="text" placeholder="Mumbai, Maharashtra"></div>
+    </div>
+    <div class="fi2"><label class="lb">School (optional)</label><input class="inp" id="sch" type="text" placeholder="DPS Mumbai"></div>
+    <div class="fi2"><label class="lb">Preferred Language</label>
+      <div class="lpg">
+        <div class="lpo s" onclick="pLP(this)">English</div><div class="lpo" onclick="pLP(this)">हिंदी</div>
+        <div class="lpo" onclick="pLP(this)">मराठी</div><div class="lpo" onclick="pLP(this)">தமிழ்</div>
+        <div class="lpo" onclick="pLP(this)">বাংলা</div><div class="lpo" onclick="pLP(this)">తెలుగు</div>
+        <div class="lpo" onclick="pLP(this)">ਪੰਜਾਬੀ</div><div class="lpo" onclick="pLP(this)">🤟 ISL</div>
+      </div>
+    </div>
+    <div class="fi2"><label class="lb">Primary Device</label>
+      <div class="dpg">
+        <div class="dpo" onclick="pDP(this)"><div class="dpoi">📱</div><div class="dpol">Phone</div></div>
+        <div class="dpo" onclick="pDP(this)"><div class="dpoi">💻</div><div class="dpol">Laptop</div></div>
+        <div class="dpo" onclick="pDP(this)"><div class="dpoi">📟</div><div class="dpol">Tablet</div></div>
+        <div class="dpo" onclick="pDP(this)"><div class="dpoi">🖥️</div><div class="dpol">Desktop</div></div>
+      </div>
+    </div>
+    <button class="btn bg2" style="width:100%;padding:.85rem" onclick="saveInfo()">Save &amp; Choose What to Learn →</button>
+  </div></div>
+</div>
+
+<!-- PAGE 4: SUBJECT + GRADE + TOPIC -->
+<div class="pg" id="pg4">
+  <div class="cw"><div class="cbox wide">
+    <div class="sttr">
+      <div class="sn2 d">✓</div><div class="sl2 d"></div>
+      <div class="sn2 d">✓</div><div class="sl2 d"></div>
+      <div class="sn2 a">3</div><div class="sl2"></div>
+      <div class="sn2 t">4</div>
+      <span style="margin-left:.48rem;font-size:.68rem;color:var(--tx3)">Step 3 — Choose what to learn</span>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--n2);margin-bottom:.26rem">What would you like to learn?</h3>
+    <p style="color:var(--tx3);font-size:.78rem">First: 5 quick activities to understand how you learn. Then AI teaches your topic in YOUR style.</p>
+    <div id="stepA">
+      <div style="font-size:.72rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin:1.05rem 0 .52rem">Choose a subject</div>
+      <div class="subj-g">
+        <div class="sc" onclick="pSub('math',this)"><div class="sci">🔢</div><div class="scn">Mathematics</div><div class="scd">Numbers, shapes, patterns</div></div>
+        <div class="sc" onclick="pSub('sci',this)"><div class="sci">🔬</div><div class="scn">Science</div><div class="scd">Nature, plants, animals</div></div>
+        <div class="sc" onclick="pSub('eng',this)"><div class="sci">📚</div><div class="scn">English</div><div class="scd">Reading, writing, grammar</div></div>
+        <div class="sc" onclick="pSub('hin',this)"><div class="sci">📝</div><div class="scn">Hindi · हिंदी</div><div class="scd">पठन, व्याकरण, लेखन</div></div>
+        <div class="sc" onclick="pSub('soc',this)"><div class="sci">🌍</div><div class="scn">Social Studies</div><div class="scd">India, history, geography</div></div>
+        <div class="sc" onclick="pSub('life',this)"><div class="sci">🌱</div><div class="scn">Life Skills</div><div class="scd">Health, safety, daily living</div></div>
+      </div>
+    </div>
+    <div id="stepB" style="display:none">
+      <div style="display:flex;align-items:center;gap:.62rem;margin:1.05rem 0 .72rem">
+        <button onclick="backSub()" style="border:1.5px solid var(--bd2);border-radius:7px;padding:.3rem .68rem;background:var(--cr);cursor:pointer;font-size:.73rem;font-family:'DM Sans',sans-serif">← Back</button>
+        <div style="font-size:.78rem;font-weight:600;color:var(--n2)" id="subLbl">Choose a topic</div>
+      </div>
+      <div class="fi2"><label class="lb">Grade / Level</label>
+        <div class="grdg">
+          <div class="grd s" onclick="pGrd(this,'1')">Grade 1</div><div class="grd" onclick="pGrd(this,'2')">Grade 2</div>
+          <div class="grd" onclick="pGrd(this,'3')">Grade 3</div><div class="grd" onclick="pGrd(this,'4')">Grade 4</div>
+          <div class="grd" onclick="pGrd(this,'5')">Grade 5</div><div class="grd" onclick="pGrd(this,'6')">Grade 6</div>
+          <div class="grd" onclick="pGrd(this,'7')">Grade 7</div><div class="grd" onclick="pGrd(this,'8')">Grade 8</div>
+          <div class="grd" onclick="pGrd(this,'9')">Grade 9</div><div class="grd" onclick="pGrd(this,'10')">Grade 10</div>
+          <div class="grd" onclick="pGrd(this,'11')">Grade 11</div><div class="grd" onclick="pGrd(this,'12')">Grade 12</div>
+          <div class="grd" onclick="pGrd(this,'ug')">UG / College</div><div class="grd" onclick="pGrd(this,'pg')">PG / Masters</div>
+          <div class="grd" onclick="pGrd(this,'dip')">Diploma / ITI</div><div class="grd" onclick="pGrd(this,'adult')">Adult Learner</div>
+        </div>
+      </div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin:.85rem 0 .5rem">Choose a topic</div>
+      <div class="tpg" id="topG"></div>
+      <div style="margin:.7rem 0">
+        <div class="dvd">or type your own topic</div>
+        <div class="custom-topic-row">
+          <input class="inp" id="custT" type="text" placeholder="Type any topic — Gravity, Python, World War II, Cooking..." oninput="onCustT(this.value)">
+          <button class="btn bs2" style="padding:.68rem 1.1rem;font-size:.82rem;white-space:nowrap" onclick="useCustT()">Use This →</button>
+        </div>
+        <div style="font-size:.7rem;color:var(--tx3);margin-top:.35rem">✏️ Not just the preset list — type absolutely anything you want to learn.</div>
+      </div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin:.82rem 0 .48rem">Difficulty</div>
+      <div class="lvlg">
+        <div class="lvl s" onclick="pLvl(this,'Beginner')">🌱 Beginner</div>
+        <div class="lvl" onclick="pLvl(this,'Intermediate')">🌿 Intermediate</div>
+        <div class="lvl" onclick="pLvl(this,'Advanced')">🌳 Advanced</div>
+      </div>
+      <button class="btn bg2" style="width:100%;padding:.85rem;margin-top:1.05rem" id="startBtn" disabled onclick="startLesson()">Start — Assessment Then Lesson →</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- PAGE 5: ASSESSMENT — ANALYSIS THEN LESSON -->
+<div class="pg" id="pg5">
+  <div class="asshdr">
+    <div><h3 id="assT">Smart Assessment</h3><p id="assP">5 activities · not a test · AI watches how you interact</p></div>
+    <div class="apbar">
+      <div class="apd a" id="ap1">1</div><div class="apl" id="al1"></div>
+      <div class="apd" id="ap2">2</div><div class="apl" id="al2"></div>
+      <div class="apd" id="ap3">3</div><div class="apl" id="al3"></div>
+      <div class="apd" id="ap4">4</div><div class="apl" id="al4"></div>
+      <div class="apd" id="ap5">5</div>
+    </div>
+  </div>
+  <div class="assbody">
+    <div class="twrap">
+      <div class="assl">
+        <div id="taskArea"></div>
+        <div class="fpl">
+          <div class="fpl-t">🧬 Learning Fingerprint</div>
+          <div class="fpl-s">Building silently from your interactions</div>
+          <div class="conf-w">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="conf-l">AI Confidence</div>
+              <div class="conf-v" id="cval">0%</div>
+            </div>
+            <div class="conf-bar"><div class="conf-fi" id="cfill"></div></div>
+          </div>
+          <div id="dimBars"></div>
+          <div class="ta-box hidden" id="taBox">
+            <div class="ta-lbl">AI TEACHER ASSIGNED</div>
+            <div class="ta-name" id="taN">—</div>
+            <div class="ta-desc" id="taD">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: FEEDBACK -->
+<div class="pg" id="pg6">
+  <div class="fbw"><div class="fbbox">
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.32rem;color:var(--n2);margin-bottom:.26rem">🎉 Session Complete!</h3>
+    <p style="color:var(--tx3);font-size:.78rem;margin-bottom:1.15rem" id="fbSub">Session complete</p>
+    <div class="fb-sc"><span class="fb-num" id="fbN">4/5</span><div class="fb-lb"><span id="fbP">80%</span> accuracy</div></div>
+    <div class="fb-grid">
+      <div class="fbi"><div class="fbi-t">Engagement</div><div class="fbi-v" style="color:var(--g)" id="fbE">High</div></div>
+      <div class="fbi"><div class="fbi-t">Time</div><div class="fbi-v" style="color:var(--s)" id="fbTm">9 min</div></div>
+      <div class="fbi"><div class="fbi-t">Fingerprint</div><div class="fbi-v" style="color:var(--n)" id="fbCo">67%</div></div>
+      <div class="fbi"><div class="fbi-t">Streak</div><div class="fbi-v" style="color:var(--x)">🔥 6 days</div></div>
+    </div>
+    <div class="fp-sum"><div class="fps-t">📊 Your 9-Dimension Fingerprint</div><div id="fbDims"></div><div style="font-size:.7rem;color:var(--n);margin-top:.65rem;font-weight:600" id="fbTch"></div></div>
+    <div style="font-size:.8rem;font-weight:600;color:var(--n2);margin-bottom:.6rem">Question by question</div>
+    <div id="fbQs"></div>
+    <div style="background:var(--nlt);border:1.5px solid rgba(26,44,90,.12);border-radius:var(--r);padding:1rem;margin-bottom:1.15rem">
+      <div style="font-size:.65rem;font-weight:700;color:var(--n);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem">💬 AI Teacher's Note</div>
+      <div style="font-size:.8rem;color:var(--tx);line-height:1.62" id="aiNote">—</div>
+    </div>
+    <div style="background:var(--slt);border:1.5px solid rgba(224,123,26,.2);border-radius:var(--r);padding:.9rem;margin-bottom:1.15rem">
+      <div style="font-size:.65rem;font-weight:700;color:var(--s2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.45rem">🏆 Badges Earned</div>
+      <div class="bdg-row" id="fbBdg"></div>
+    </div>
+    <div style="background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.1rem;margin-bottom:1.15rem">
+      <div style="font-size:.78rem;font-weight:700;color:var(--n2);margin-bottom:.45rem">📝 Your Feedback</div>
+      <div style="font-size:.78rem;font-weight:600;color:var(--n2);margin-bottom:.42rem">How was this session?</div>
+      <div class="stars" id="stars">
+        <span class="star" onclick="rateStar(1)">⭐</span><span class="star" onclick="rateStar(2)">⭐</span>
+        <span class="star" onclick="rateStar(3)">⭐</span><span class="star" onclick="rateStar(4)">⭐</span>
+        <span class="star" onclick="rateStar(5)">⭐</span>
+      </div>
+      <textarea class="fbtxt" id="stuFB" placeholder="Tell us what you liked, what was hard, or anything for the AI teacher..."></textarea>
+    </div>
+    <div style="display:flex;gap:.72rem">
+      <button class="btn bg2" style="flex:1;padding:.82rem" onclick="subFB()">Submit &amp; Learn More →</button>
+      <button class="btn bo" style="flex:1;padding:.82rem" onclick="G(8)">View Dashboard</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- PAGE 7: AI TEACHER — 5-PART SESSION -->
+<div class="pg" id="pg7">
+  <div class="sess-lay">
+    <div class="sbar">
+      <div class="sbt">LEARNER PROFILES</div>
+      <div class="lc on" onclick="swL('arjun',this)">
+        <div class="lct"><div class="lcav" style="background:linear-gradient(135deg,var(--g),var(--g2));color:#fff">A</div><div><div class="lcn">Arjun, 9</div><div class="lcs">Visual + Story</div></div></div>
+        <div class="lcbd"><span class="lcb bgg">Visual</span><span class="lcb bgs">Story</span></div>
+      </div>
+      <div class="lc" onclick="swL('priya',this)">
+        <div class="lct"><div class="lcav" style="background:linear-gradient(135deg,var(--x),#8b2500);color:#fff">P</div><div><div class="lcn">Priya, 11</div><div class="lcs">Audio + Rhythm</div></div></div>
+        <div class="lcbd"><span class="lcb bgx">Audio</span><span class="lcb bgs">Rhythm</span></div>
+      </div>
+      <div class="lc" onclick="swL('ravi',this)">
+        <div class="lct"><div class="lcav" style="background:linear-gradient(135deg,var(--n),var(--n2));color:#fff">R</div><div><div class="lcn">Ravi, 8</div><div class="lcs">Touch + Kinesthetic</div></div></div>
+        <div class="lcbd"><span class="lcb bgn">Touch</span><span class="lcb bgt">Hands-on</span></div>
+      </div>
+      <div class="sbx">
+        <div class="sbt" style="margin-bottom:.52rem">SESSION STATS</div>
+        <div class="sbr"><span class="sbk">Duration</span><span class="sbv" id="stD">12 min</span></div>
+        <div class="sbr"><span class="sbk">Engagement</span><span class="sbv" style="color:var(--g3)" id="stE">High ↑</span></div>
+        <div class="sbr"><span class="sbk">Confidence</span><span class="sbv" style="color:var(--s)" id="stC">74%</span></div>
+        <div class="sbr"><span class="sbk">Streak</span><span class="sbv" style="color:var(--x)" id="stS">🔥 5 days</span></div>
+      </div>
+      <div class="sbx" style="margin-top:.72rem">
+        <div class="sbt" style="margin-bottom:.42rem">BADGES</div>
+        <div style="display:flex;gap:.42rem;flex-wrap:wrap"><span style="font-size:1.25rem">🌟</span><span style="font-size:1.25rem">📖</span><span style="font-size:1.25rem">🔥</span><span style="font-size:1.25rem">🎓</span></div>
+      </div>
+    </div>
+    <div class="smain" id="smain"></div>
+  </div>
+</div>
+
+<!-- PAGE 8: PARENT DASHBOARD -->
+<div class="pg" id="pg8">
+  <div class="dhdr"><h2 style="font-family:'Playfair Display',serif">Parent Dashboard</h2><p id="dwelc">Welcome back</p></div>
+  <div class="dbody">
+    <div class="wrap">
+      <div style="background:var(--nlt);border:1.5px solid rgba(26,44,90,.17);border-radius:var(--r);padding:.92rem;margin-bottom:1.05rem">
+        <div style="font-size:.78rem;font-weight:700;color:var(--n);margin-bottom:.22rem">♿ WCAG 2.1 AA · Audio guide reads every page · Vibration on startup · 22+ languages · Crisis detection</div>
+        <div style="font-size:.71rem;color:var(--tx2)">Full keyboard navigation · Voice recognition · ISL support · DPDP 2023 compliant</div>
+      </div>
+      <div class="abx"><h4>⚠️ Crisis Alert — Ravi S.</h4><p>Ravi showed frustration during today's session. Session gently paused: "Let's take a short break. You're doing great." You may want to check in before the next session.</p></div>
+      <div class="mg">
+        <div class="met"><div class="mv" style="color:var(--g)">23</div><div class="ml">Minutes today</div><div class="md">↑ 4 min vs yesterday</div></div>
+        <div class="met s"><div class="mv" style="color:var(--s)">5</div><div class="ml">Day streak</div><div class="md" style="color:var(--s)">🔥 Keep going!</div></div>
+        <div class="met n"><div class="mv" style="color:var(--n)">82%</div><div class="ml">Quiz accuracy</div><div class="md" style="color:var(--n)">↑ 8% this week</div></div>
+        <div class="met t"><div class="mv" style="color:var(--t)">74%</div><div class="ml">Fingerprint confidence</div><div class="md" style="color:var(--t)">↑ each session</div></div>
+      </div>
+      <div class="tc2">
+        <div class="ch"><div class="cht">9-Dimension learning strengths</div>
+          <div class="bc">
+            <div class="br"><div class="bn3">Visual</div><div class="bt2"><div class="bf" style="background:var(--g)" data-w="85"></div></div><div class="bv">85%</div></div>
+            <div class="br"><div class="bn3">Audio</div><div class="bt2"><div class="bf" style="background:var(--s)" data-w="52"></div></div><div class="bv">52%</div></div>
+            <div class="br"><div class="bn3">Story</div><div class="bt2"><div class="bf" style="background:var(--t)" data-w="78"></div></div><div class="bv">78%</div></div>
+            <div class="br"><div class="bn3">Touch</div><div class="bt2"><div class="bf" style="background:var(--n)" data-w="34"></div></div><div class="bv">34%</div></div>
+            <div class="br"><div class="bn3">Rhythm</div><div class="bt2"><div class="bf" style="background:var(--x)" data-w="42"></div></div><div class="bv">42%</div></div>
+          </div>
+        </div>
+        <div class="ch"><div class="cht">Engagement — 14 days</div>
+          <div class="tlc" id="ptl"></div><div style="height:18px"></div>
+        </div>
+      </div>
+      <div class="ch" style="margin-bottom:1.25rem">
+        <div class="cht">🏆 Digital Certificates</div>
+        <div style="display:flex;gap:.85rem;flex-wrap:wrap;margin-top:.52rem">
+          <div style="border:2px solid var(--g);border-radius:var(--r);padding:.9rem 1.25rem;text-align:center;background:var(--glt)"><div style="font-size:1.35rem;margin-bottom:.23rem">🌿</div><div style="font-size:.73rem;font-weight:700;color:var(--g2)">Numbers</div><div style="font-size:.6rem;color:var(--tx3)">12 Mar 2026</div></div>
+          <div style="border:2px solid var(--s);border-radius:var(--r);padding:.9rem 1.25rem;text-align:center;background:var(--slt)"><div style="font-size:1.35rem;margin-bottom:.23rem">🔬</div><div style="font-size:.73rem;font-weight:700;color:var(--s2)">Photosynthesis</div><div style="font-size:.6rem;color:var(--tx3)">15 Mar 2026</div></div>
+        </div>
+      </div>
+      <div class="ch" style="margin-bottom:1.25rem">
+        <div class="cht">💬 Parent Reviews</div>
+        <div id="revList">
+          <div class="rev-card"><div class="rev-st">⭐⭐⭐⭐⭐</div><div class="rev-nm">Rajesh Kumar — Arjun's father</div><div class="rev-tx">"Arjun is so much more confident now. The story-based teaching with Indian characters is brilliant — he actually remembers concepts. The audio guide is wonderful."</div><div class="rev-dt">14 Mar 2026</div></div>
+          <div class="rev-card"><div class="rev-st">⭐⭐⭐⭐</div><div class="rev-nm">Sunita Sharma — Priya's mother</div><div class="rev-tx">"Audio + rhythm approach suits Priya perfectly. The parent dashboard is clear and I love sending notes to the AI teacher. Would love more Marathi content."</div><div class="rev-dt">13 Mar 2026</div></div>
+          <div class="rev-card"><div class="rev-st">⭐⭐⭐⭐⭐</div><div class="rev-nm">Vinod Patil — Ravi's father</div><div class="rev-tx">"Ravi has autism and struggles with standard apps. The kinesthetic movement activities are the first thing that has worked for him. Crisis detection once prevented a bad moment."</div><div class="rev-dt">12 Mar 2026</div></div>
+        </div>
+        <div style="margin-top:1.1rem;padding:1rem;background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r)">
+          <div style="font-size:.78rem;font-weight:700;color:var(--n2);margin-bottom:.6rem">✏️ Write a Review</div>
+          <div class="stars" id="pstars"><span class="star" onclick="rateP(1)">⭐</span><span class="star" onclick="rateP(2)">⭐</span><span class="star" onclick="rateP(3)">⭐</span><span class="star" onclick="rateP(4)">⭐</span><span class="star" onclick="rateP(5)">⭐</span></div>
+          <textarea class="fbtxt" id="parFB" placeholder="Share your experience with ज्ञानसेतु GyanSetu..."></textarea>
+          <button class="btn bg2" style="padding:.55rem 1.1rem;font-size:.78rem;margin-top:.6rem" onclick="subParRev()">Submit Review →</button>
+        </div>
+      </div>
+      <div class="ch" style="margin-bottom:1.25rem">
+        <div class="cht">📩 Note to AI Teacher</div>
+        <p style="font-size:.73rem;color:var(--tx3);margin-bottom:.72rem">Your notes update how the AI teaches your child directly.</p>
+        <textarea class="fbtxt" placeholder="E.g. Gets anxious with time pressure. Loves Indian stories. Was tired today..." style="height:72px;margin-bottom:.62rem"></textarea>
+        <button class="btn bg2" style="padding:.52rem 1.1rem;font-size:.76rem" onclick="toast('✓ Note sent!','AI teacher updated for next session')">Send to AI Teacher →</button>
+      </div>
+      <div class="tbw"><div class="tbhd">All learners under your account</div>
+        <table><thead><tr><th>Name</th><th>Style</th><th>Sessions</th><th>Fingerprint</th><th>Last active</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Arjun K.</strong></td><td>Visual + Story</td><td>14</td><td><div class="cr2"><div class="cft"><div class="cff" style="width:82%;background:var(--g)"></div></div><span style="font-size:.68rem;color:var(--g);font-weight:700">82%</span></div></td><td style="color:var(--tx3)">Today</td><td><span class="sta sg">Excellent</span></td></tr>
+          <tr><td><strong>Ravi S.</strong></td><td>Touch + Hands-on</td><td>7</td><td><div class="cr2"><div class="cft"><div class="cff" style="width:55%;background:var(--s)"></div></div><span style="font-size:.68rem;color:var(--s2);font-weight:700">55%</span></div></td><td style="color:var(--tx3)">Today</td><td><span class="sta sx">Needs support</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><div class="tt" id="tt"></div><div class="tm" id="tm"></div></div>
+
+<script>
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+const S = {
+  lang:'en', loggedIn:false, user:'', audioOn:false, audioLoud:false, hc:false, large:false,
+  childName:'', avatar:'🦁', grade:'4', selSubj:'', selTopic:'', selLvl:'Beginner',
+  fp:{visual:0,audio:0,touch:0,story:0,social:0,pace:0,focus:0,feedback:0,primary:0},
+  fpConf:0,
+  phase:'analysis',   // 'analysis' or 'lesson'
+  analysisTasks:[],
+  analysisIdx:0,
+  lessonTasks:[],
+  lessonIdx:0,
+  answers:[],
+  allAnswers:[],      // combined analysis + lesson answers for feedback
+  startTime:0,
+  boredom:0,
+  taskStart:0,
+  retries:0,
+  pRating:0, sRating:0,
+  activeL:'arjun'
+};
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+function G(n) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.getElementById('pg' + n).classList.add('on');
+  document.getElementById('mnav').style.display = (n === 0) ? 'none' : 'flex';
+  updNB();
+  if (n === 7) renderSession('arjun');
+  if (n === 8 || n === 9) initCharts();
+  if (n === 8) document.getElementById('dwelc').textContent =
+    S.loggedIn ? 'Welcome back, ' + S.user + ' ' : 'Welcome back';
+  // ALWAYS read the page — no toggle needed, works for anyone who cannot see
+  setTimeout(function(){ readPage(n); }, 400);
+  window.scrollTo(0,0);
+}
+// Read EVERYTHING on a page aloud — every label, button, instruction, content
+function readPage(n) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var text = '';
+  switch(n) {
+    case 1:
+      text = 'Home page. GyanSetu, Bridge to Knowledge. ' +
+        'This platform teaches every learner in their own unique way. ' +
+        'No labels. No categories. ' +
+        'Press Get Started Free to begin, or Try Learning Demo to see a sample lesson.';
+      break;
+    case 2:
+      text = 'Account page. ' +
+        'Two options: Sign Up to create a new account, or Log In if you already have one. ' +
+        'To sign up: enter your first name, last name, email address, and a password of at least 8 characters. ' +
+        'Then tick both consent checkboxes and press Create Account. ' +
+        'To log in: enter your email and password and press Log In.';
+      break;
+    case 3:
+      text = 'Personal information page. Step 2 of 4. ' +
+        'Please enter your name, choose your age from the dropdown, ' +
+        'enter your parent or guardian name, your city and state, ' +
+        'and optionally your school name. ' +
+        'Then select your preferred language and your device type. ' +
+        'Press Save and Choose What to Learn when done.';
+      break;
+    case 4:
+      text = 'Choose your subject and topic. Step 3 of 4. ' +
+        'First choose a subject: Mathematics, Science, English, Hindi, Social Studies, or Life Skills. ' +
+        'Then choose your grade from Grade 1 to Grade 12, or Undergraduate, Postgraduate, Diploma, or Adult Learner. ' +
+        'Then select a topic from the list, or type any topic you want in the text box. ' +
+        'Choose your difficulty: Beginner, Intermediate, or Advanced. ' +
+        'Then press Start to begin.';
+      break;
+    case 5:
+      text = 'Learning session started. ' +
+        'First there will be 5 short activities to understand how you learn. ' +
+        'These are not a test. Just respond naturally. ' +
+        'After the activities, your AI teacher will teach you the topic you chose, ' +
+        'and then check your understanding with questions. ' +
+        'I will read everything aloud automatically.';
+      break;
+    case 6:
+      text = 'Session complete. ' +
+        'This page shows your score, your learning fingerprint, and feedback from your AI teacher. ' +
+        'Please rate your session with 1 to 5 stars and add any comments. ' +
+        'Then press Submit and Learn More to continue.';
+      break;
+    case 7:
+      text = 'AI Teacher session page. ' +
+        'This shows a 5-part lesson: Welcome check-in, Quick Recall, Core Learning, Practice Challenge, and Celebration. ' +
+        'Three learner profiles are shown on the left: Arjun, Priya, and Ravi. ' +
+        'Tap a profile to see how the same lesson is taught differently for each learning style.';
+      break;
+    case 8:
+      text = 'Parent dashboard. ' +
+        'This page shows your child\'s progress, daily minutes, accuracy, streak, and fingerprint confidence. ' +
+        'You can view certificates earned, write a review, and send notes to the AI teacher.';
+      break;
+    default:
+      text = 'Page loaded.';
+  }
+  spk(text);
+}
+function updNB() {
+  ['nli','nsu'].forEach(function(id){ document.getElementById(id).style.display = S.loggedIn?'none':'block'; });
+  ['ndb','nlo'].forEach(function(id){ document.getElementById(id).style.display = S.loggedIn?'block':'none'; });
+}
+function logout() { S.loggedIn=false; S.user=''; updNB(); G(1); toast('Logged out',''); }
+
+// ════════════════════════════════════════
+// SPEECH
+// ════════════════════════════════════════
+function spk(txt, forceLoud) {
+  if (!window.speechSynthesis || !txt) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  var lm = {en:'en-IN',hi:'hi-IN',mr:'mr-IN',ta:'ta-IN',te:'te-IN',
+    kn:'kn-IN',ml:'ml-IN',gu:'gu-IN',bn:'bn-IN',pa:'pa-IN'};
+  u.lang = lm[S.lang] || 'en-IN';
+  // LOUD MODE — max volume, clearer pitch for noisy environments
+  u.volume = 1.0;       // always maximum volume
+  u.rate   = S.audioLoud ? 0.75 : 0.88;   // slower = clearer in noise
+  u.pitch  = S.audioLoud ? 1.15 : 1.0;    // slightly higher pitch cuts through noise
+  window.speechSynthesis.speak(u);
+}
+// Read ALL content on a task card aloud — teaches section + every option
+function readAll(cardId) {
+  var card = document.getElementById(cardId);
+  if (!card) return;
+  var parts = [];
+  // Teaching bubble — the actual lesson content
+  var bub = card.querySelector('.ai-bub');
+  if (bub) parts.push('Lesson. ' + bub.innerText.trim());
+  // Story text (for story analysis tasks)
+  var stxt = card.querySelector('.ai-bub + div');
+  // Phase label
+  var ppill = card.querySelector('.ppill');
+  if (ppill) { /* skip — not needed in audio */ }
+  // Card title
+  var title = card.querySelector('.tc-title');
+  if (title) parts.unshift('Activity: ' + title.innerText.trim());
+  // Question text (multiple possible selectors)
+  var qtxt = card.querySelector('.q-txt');
+  if (!qtxt) qtxt = card.querySelector('[style*="font-weight:700"][style*="color:var(--n2)"]');
+  if (qtxt) parts.push('Question. ' + qtxt.innerText.trim());
+  // ALL answer options — opt, pic-opt, qopt
+  var opts = card.querySelectorAll('.opt,.pic-opt,.qopt');
+  if (opts.length) {
+    var letters = ['A','B','C','D','E'];
+    var optTexts = [];
+    opts.forEach(function(o,i){
+      var txt = o.innerText.trim().replace(/^[A-Z][\.\s]+/,'').replace(/[✅❌✓✗]/g,'').trim();
+      optTexts.push('Option ' + (letters[i]||i+1) + ': ' + txt);
+    });
+    parts.push(optTexts.join('. '));
+  }
+  // Rhythm instruction
+  var ri = card.querySelector('.rhy-d');
+  if (ri) parts.push('Beat pattern. ' + ri.innerText.trim());
+  // Speak everything joined
+  var fullText = parts.join('. ').replace(/\s+/g,' ').trim();
+  spk(fullText);
+  // Animate read button
+  var btn = card.querySelector('.rbtn');
+  if (btn) {
+    var waves = btn.querySelectorAll('.rbw');
+    waves.forEach(function(w){ w.classList.remove('p'); w.classList.add('a'); });
+    btn.querySelector('span') && (btn.querySelector('span').textContent = '⏸ Stop reading');
+    btn.onclick = function(){
+      window.speechSynthesis.cancel();
+      waves.forEach(function(w){ w.classList.add('p'); w.classList.remove('a'); });
+      btn.querySelector('span') && (btn.querySelector('span').textContent = '🔊 Read everything aloud');
+      btn.onclick = function(){ readAll(cardId); };
+    };
+  }
+}
+function stopSpk() {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.vsw,.avw').forEach(function(w){ w.classList.remove('a'); });
+}
+function togAu() {
+  S.audioOn = !S.audioOn;
+  document.getElementById('bAu').classList.toggle('on', S.audioOn);
+  if (S.audioOn) { spk('Audio narration on. Every page will be read aloud.'); toast('🔊 Audio ON',''); }
+  else { if(window.speechSynthesis)window.speechSynthesis.cancel(); toast('🔇 Audio OFF',''); }
+}
+function readAloud(idx, txt, q) {
+  // Use readAll if card exists, else fall back to plain spk
+  var card = document.getElementById('lcard'+idx) || document.getElementById('acard'+idx);
+  if (card) { readAll(card.id); return; }
+  spk('Lesson. ' + txt + '. Question. ' + q);
+  var btns = document.querySelectorAll('#rb'+idx+' .rbw');
+  btns.forEach(function(b){ b.classList.remove('p'); b.classList.add('a'); });
+  var lbl = document.getElementById('rbl'+idx);
+  if (lbl) lbl.textContent = '⏸ Stop';
+  var btn = document.getElementById('rb'+idx);
+  if (btn) btn.onclick = function(){
+    window.speechSynthesis.cancel();
+    btns.forEach(function(b){ b.classList.add('p'); b.classList.remove('a'); });
+    if (lbl) lbl.textContent = '🔊 Read everything aloud';
+    if (btn) btn.onclick = function(){ readAloud(idx, txt, q); };
+  };
+}
+
+// ════════════════════════════════════════
+// VIBRATION
+// ════════════════════════════════════════
+function vib(p) { if (navigator.vibrate) navigator.vibrate(p); }
+
+// ════════════════════════════════════════
+// LANGUAGE
+// ════════════════════════════════════════
+function setLang(l) {
+  S.lang = l;
+  document.getElementById('lsel').value = l;
+  document.documentElement.dir = (l==='ur'||l==='sd') ? 'rtl' : 'ltr';
+  toast('Language updated','');
+}
+
+// ════════════════════════════════════════
+// ACCESSIBILITY
+// ════════════════════════════════════════
+function togHC() { S.hc=!S.hc; document.body.classList.toggle('hc',S.hc); document.getElementById('bHC').classList.toggle('on',S.hc); toast(S.hc?'High contrast ON':'OFF',''); }
+function togLg() { S.large=!S.large; document.body.classList.toggle('large',S.large); document.getElementById('bLg').classList.toggle('on',S.large); toast(S.large?'Large text ON':'OFF',''); }
+function togLoud() {
+  S.audioLoud=!S.audioLoud;
+  document.getElementById('bLoud').classList.toggle('on',S.audioLoud);
+  if (S.audioLoud) {
+    S.audioOn=true;
+    document.getElementById('bAu').classList.add('on');
+    toast('📢 LOUD MODE ON','Slower speech, higher volume — for noisy places');
+    spk('Loud mode is now on. I will speak more slowly and clearly for noisy environments.');
+  } else {
+    toast('📢 Loud mode off','');
+  }
+}
+
+// ════════════════════════════════════════
+// ENTRY
+// ════════════════════════════════════════
+function entry(method) {
+  stopSpk();
+  var vPat = {voice:[100,50,100], tap:[200], key:[50,50,50], btn:[100,50,200]};
+  vib(vPat[method] || [100]);
+  if (method==='voice') S.fp.audio = Math.min(S.fp.audio+30, 100);
+  if (method==='tap')   S.fp.touch = Math.min(S.fp.touch+20, 100);
+  if (method==='key')   S.fp.visual = Math.min(S.fp.visual+15, 100);
+  var msgs = {voice:'Voice detected! Welcome.', tap:'Tap detected! Welcome.', key:'Key press detected! Welcome.', btn:'Starting your journey!'};
+  spk(msgs[method]);
+  toast(method==='voice'?'🎤 Voice!':method==='key'?'⌨️ Key!':'👆 Tap!', 'First signal logged');
+  setTimeout(function(){ G(1); }, 1400);
+}
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('pg0').classList.contains('on') &&
+      !['Tab','Shift','Alt','Meta','Control','F5','F12'].includes(e.key))
+    entry('key');
+});
+
+// Auto-speak + vibrate on load
+window.addEventListener('load', function() {
+  setTimeout(function() { vib([200,100,200,100,200]); }, 800);
+  setTimeout(function() {
+    spk('Hello. Welcome to ज्ञानसेतु GyanSetu. The device vibrated to confirm it is ready. ' +
+        'You can start by saying START, tapping anywhere on the screen, or pressing any key.');
+  }, 1000);
+  setTimeout(function() {
+    document.querySelectorAll('.avw,.vsw').forEach(function(w){ w.classList.add('stop'); });
+  }, 6500);
+  setTimeout(function() {
+    if (document.getElementById('pg0').classList.contains('on'))
+      document.getElementById('vind').classList.add('on');
+  }, 3000);
+  // Voice recognition for START
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var r = new SR();
+    r.continuous = false; r.interimResults = false; r.lang = 'en-IN';
+    r.onresult = function(e) {
+      var t = e.results[0][0].transcript.toLowerCase();
+      if (t.includes('start') && document.getElementById('pg0').classList.contains('on'))
+        entry('voice');
+    };
+    r.onerror = function(){};
+    try { r.start(); } catch(e){}
+    r.onend = function() { try { if(document.getElementById('pg0').classList.contains('on')) r.start(); } catch(e){} };
+  }
+  initDimBars();
+  renderSession('arjun');
+});
+
+// ════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════
+function swA(m,el) {
+  document.querySelectorAll('.af').forEach(function(f){ f.classList.remove('on'); });
+  document.querySelectorAll('.atab').forEach(function(t){ t.classList.remove('on'); });
+  document.getElementById('f'+m).classList.add('on');
+  el.classList.add('on');
+}
+function chkPW(v) {
+  var b = document.getElementById('pwb');
+  var s = v.length<6?12 : v.length<8?32 : (v.match(/[A-Z]/)&&v.match(/[0-9]/))?88:55;
+  b.style.width = s+'%';
+  b.style.background = s<33?'var(--x)' : s<60?'var(--s)' : 'var(--g)';
+}
+function doSU() {
+  var fn=document.getElementById('fn').value.trim();
+  var em=document.getElementById('em').value.trim();
+  var pw=document.getElementById('pw').value;
+  if (!fn) { toast('⚠️ Name required',''); return; }
+  if (!em||!em.includes('@')) { toast('⚠️ Valid email required',''); return; }
+  if (pw.length<8) { toast('⚠️ Min 8 chars',''); return; }
+  if (!document.getElementById('c1').checked||!document.getElementById('c2').checked) { toast('⚠️ Both consents required',''); return; }
+  S.loggedIn=true; S.user=fn;
+  spk('Account created. Welcome '+fn);
+  toast('✓ Account created!','Welcome, '+fn+'!');
+  setTimeout(function(){ G(3); }, 1200);
+}
+function doLI() {
+  var e=document.getElementById('lie').value.trim();
+  var p=document.getElementById('lip').value;
+  if (!e||!p) { toast('⚠️ Fill all fields',''); return; }
+  S.loggedIn=true; S.user=e.split('@')[0];
+  toast('✓ Welcome back!','');
+  setTimeout(function(){ G(8); }, 1000);
+}
+function sAuth() { S.loggedIn=true; S.user='User'; toast('✓ Signed in',''); setTimeout(function(){ G(3); }, 900); }
+
+// ════════════════════════════════════════
+// PERSONAL INFO
+// ════════════════════════════════════════
+function pAv(el,av) { document.querySelectorAll('.av').forEach(function(a){ a.classList.remove('s'); }); el.classList.add('s'); S.avatar=av; }
+function pLP(el) { document.querySelectorAll('.lpo').forEach(function(a){ a.classList.remove('s'); }); el.classList.add('s'); }
+function pDP(el) { document.querySelectorAll('.dpo').forEach(function(a){ a.classList.remove('s'); }); el.classList.add('s'); }
+function saveInfo() {
+  var n=document.getElementById('cin').value.trim();
+  var a=document.getElementById('cia').value;
+  if (!n||!a) { toast('⚠️ Name and age required',''); return; }
+  S.childName=n; S.user=S.user||n;
+  spk('Profile saved for ' + n + '. Moving to the subject selection page. Choose a subject, then a topic, then press Start.');
+  toast('✓ Saved!',''); setTimeout(function(){ G(4); }, 950);
+}
+
+// ════════════════════════════════════════
+// SUBJECT / TOPIC SELECTION
+// ════════════════════════════════════════
+var TOPS = {
+  math:['Addition & Subtraction','Multiplication','Fractions','Shapes & Geometry','Patterns','Tables & Graphs'],
+  sci:['Photosynthesis','Animals & Habitats','Human Body','Water Cycle','Planets & Space','Food & Nutrition'],
+  eng:['Nouns & Verbs','Tenses','Reading Comprehension','Creative Writing','Vocabulary','Punctuation'],
+  hin:['मात्राएं','व्याकरण','शब्द भंडार','कहानी लेखन','वाक्य निर्माण','कविता'],
+  soc:['Indian States','Freedom Movement','Rivers & Mountains','Indian Constitution','Festivals of India','Occupations'],
+  life:['Personal Hygiene','Road Safety','First Aid Basics','Healthy Eating','Money Management','Communication Skills']
+};
+var SNAMES = {math:'Mathematics',sci:'Science',eng:'English',hin:'Hindi',soc:'Social Studies',life:'Life Skills'};
+var TICONS = {
+  'Photosynthesis':'🌱','Addition & Subtraction':'➕','Multiplication':'✖️','Fractions':'½',
+  'Shapes & Geometry':'🔷','Patterns':'🔲','Tables & Graphs':'📊','Animals & Habitats':'🦁',
+  'Human Body':'🫀','Water Cycle':'💧','Planets & Space':'🚀','Food & Nutrition':'🍎',
+  'Nouns & Verbs':'📝','Tenses':'⏳','Reading Comprehension':'📖','Creative Writing':'✏️',
+  'Vocabulary':'🔤','Punctuation':'❗','Indian States':'🗺️','Freedom Movement':'🇮🇳',
+  'Rivers & Mountains':'⛰️','Indian Constitution':'📜','Festivals of India':'🪔','Occupations':'👷',
+  'Personal Hygiene':'🧼','Road Safety':'🚦','First Aid Basics':'🩺','Healthy Eating':'🥗',
+  'Money Management':'💰','Communication Skills':'🗣️'
+};
+
+function pSub(id, el) {
+  document.querySelectorAll('.sc').forEach(function(c){ c.classList.remove('s'); });
+  el.classList.add('s'); S.selSubj=id;
+  document.getElementById('subLbl').textContent = 'Topics in ' + SNAMES[id];
+  var tops = TOPS[id] || [];
+  document.getElementById('topG').innerHTML = tops.map(function(t){
+    return '<div class="tp" onclick="pTop(\'' + t.replace(/'/g,"\\'") + '\',this)"><div class="tpi">' + (TICONS[t]||'📚') + '</div>' + t + '</div>';
+  }).join('');
+  document.getElementById('stepA').style.display = 'none';
+  document.getElementById('stepB').style.display = 'block';
+  S.selTopic = ''; document.getElementById('startBtn').disabled = true;
+  spk('Subject chosen: ' + SNAMES[id] + '. Now you will see a list of topics. Select one by tapping, or type your own topic in the text box below the list. Then choose your grade and difficulty level.');
+}
+function pTop(t, el) {
+  document.querySelectorAll('.tp').forEach(function(a){ a.classList.remove('s'); });
+  el.classList.add('s'); S.selTopic = t;
+  document.getElementById('custT').value = '';
+  document.getElementById('startBtn').disabled = false;
+  spk('Topic selected: ' + t + '. Now choose your grade and difficulty, then press Start.');
+}
+function onCustT(v) {
+  if (v.trim().length >= 2) {
+    S.selTopic = v.trim();
+    document.querySelectorAll('.tp').forEach(function(a){ a.classList.remove('s'); });
+    document.getElementById('startBtn').disabled = false;
+  } else if (!document.querySelector('.tp.s')) {
+    document.getElementById('startBtn').disabled = true;
+  }
+}
+function useCustT() {
+  var v = document.getElementById('custT').value.trim();
+  if (v.length < 2) { toast('⚠️ Type at least 2 characters',''); return; }
+  S.selTopic = v;
+  document.querySelectorAll('.tp').forEach(function(a){ a.classList.remove('s'); });
+  document.getElementById('startBtn').disabled = false;
+  toast('✓ Topic: ' + v, '');
+  spk('Topic set to ' + v + '. Your AI teacher will search for and teach you about ' + v + '. Now press Start Assessment and Lesson button to begin.');
+}
+function pLvl(el, l) { document.querySelectorAll('.lvl').forEach(function(a){ a.classList.remove('s'); }); el.classList.add('s'); S.selLvl=l; }
+function pGrd(el, g) { document.querySelectorAll('.grd').forEach(function(a){ a.classList.remove('s'); }); el.classList.add('s'); S.grade=g; }
+function backSub() { document.getElementById('stepA').style.display='block'; document.getElementById('stepB').style.display='none'; }
+
+function startLesson() {
+  if (!S.selTopic) { toast('⚠️ Select a topic or type your own',''); return; }
+  var sname = SNAMES[S.selSubj] || S.selSubj || 'Learning';
+  document.getElementById('assT').textContent = sname + ' — ' + S.selTopic;
+  document.getElementById('assP').textContent = '5 pattern activities first · then AI teaches · then questions';
+  S.allAnswers = []; S.answers = []; S.startTime = Date.now(); S.boredom = 0;
+  Object.keys(S.fp).forEach(function(k){ S.fp[k]=0; }); S.fpConf=0;
+  S.phase = 'analysis';
+  buildAnalysis();
+  G(5);
+  spk('Starting your session on ' + S.selTopic + '. Grade ' + S.grade + '. ' + S.selLvl + ' level. First, there will be five short activities. These measure how you learn — they are not a test. Just respond naturally and honestly. After the five activities, your AI teacher will teach you about ' + S.selTopic + ' and then ask questions to check your understanding. I will read everything aloud automatically.');
+}
+
+// ════════════════════════════════════════
+// 9-DIMENSION FINGERPRINT
+// ════════════════════════════════════════
+var DIMS = [
+  {key:'visual',  label:'Sensory — Visual',  color:'var(--g)'},
+  {key:'audio',   label:'Sensory — Audio',   color:'var(--s)'},
+  {key:'touch',   label:'Sensory — Touch',   color:'var(--n)'},
+  {key:'story',   label:'Content — Story',   color:'var(--t)'},
+  {key:'social',  label:'Social Pref.',      color:'var(--x)'},
+  {key:'pace',    label:'Processing Speed',  color:'#7c3aed'},
+  {key:'focus',   label:'Attention Span',    color:'#0891b2'},
+  {key:'feedback','label':'Feedback Style',  color:'var(--g)'},
+  {key:'primary', label:'Primary Sense',     color:'var(--s)'}
+];
+
+function initDimBars() {
+  var c = document.getElementById('dimBars');
+  if (!c) return;
+  c.innerHTML = DIMS.map(function(d){
+    return '<div class="dim-r"><div class="dim-nm">' + d.label + '</div>' +
+      '<div class="dim-tr"><div class="dim-fi" id="df-'+d.key+'" style="background:'+d.color+'"></div></div>' +
+      '<div class="dim-vl" id="dv-'+d.key+'" style="color:'+d.color+'">0%</div></div>';
+  }).join('');
+}
+
+function updFP(conf) {
+  DIMS.forEach(function(d){
+    var v = Math.round(S.fp[d.key]);
+    var b = document.getElementById('df-'+d.key);
+    var l = document.getElementById('dv-'+d.key);
+    if (b) b.style.width = v+'%';
+    if (l) l.textContent = v+'%';
+  });
+  S.fpConf = conf;
+  var cf = document.getElementById('cfill');
+  var cv = document.getElementById('cval');
+  if (cf) cf.style.width = conf+'%';
+  if (cv) cv.textContent = conf+'%';
+  if (conf >= 40) {
+    var dom = topDim();
+    var T = {
+      visual:{n:'🖼️ Visual + Story Teacher',  d:'Diagrams, colours, Indian story examples.'},
+      audio: {n:'🎵 Audio + Rhythm Teacher',   d:'Chants, voice, rhythm patterns.'},
+      touch: {n:'✋ Kinesthetic Teacher',       d:'Activities, movement, hands-on tasks.'},
+      story: {n:'📖 Narrative Teacher',         d:'Every concept as an Indian story.'}
+    };
+    var t = T[dom] || T.visual;
+    var b = document.getElementById('taBox');
+    document.getElementById('taN').textContent = t.n;
+    document.getElementById('taD').textContent = t.d;
+    if (b) b.classList.remove('hidden');
+  }
+}
+
+function topDim() {
+  var best='visual', bestV=0;
+  ['visual','audio','touch','story'].forEach(function(k){
+    if (S.fp[k] > bestV) { bestV=S.fp[k]; best=k; }
+  });
+  return best;
+}
+
+function updFPSig(type, ok, ms) {
+  var fast = ms < 4000, med = ms < 10000;
+  S.fp.pace    = Math.min(S.fp.pace    + (fast?25:med?15:8), 100);
+  S.fp.focus   = Math.min(S.fp.focus   + (med?18:10), 100);
+  if (type==='sound')   S.fp.audio  = Math.min(S.fp.audio  + (ok?20:10), 100);
+  if (type==='picture') S.fp.visual = Math.min(S.fp.visual + (ok?22:12), 100);
+  if (type==='rhythm')  { S.fp.audio=Math.min(S.fp.audio+18,100); S.fp.touch=Math.min(S.fp.touch+10,100); }
+  if (type==='story')   S.fp.story  = Math.min(S.fp.story  + (ok?24:12), 100);
+  if (type==='emotion'||type==='pace') S.fp.social=Math.min(S.fp.social+20,100);
+  if (type==='lesson')  {
+    if (ok) S.fp[topDim()] = Math.min(S.fp[topDim()]+12, 100);
+    S.fp.feedback = Math.min(S.fp.feedback + (ok?18:5), 100);
+  }
+  if (S.retries>1) S.fp.audio = Math.min(S.fp.audio + S.retries*6, 100);
+  S.fp.primary = Math.round(Math.max(S.fp.visual, S.fp.audio, S.fp.touch));
+  var nc = Math.min(S.fpConf + 16, 95);
+  updFP(nc);
+}
+
+// ════════════════════════════════════════
+// PATTERN ANALYSIS — 5 MICRO-TASKS
+// Randomised pool so each learner gets different questions
+// ════════════════════════════════════════
+var APOOL = {
+  sound:[
+    {type:'sound',  soundDesc:'a bird chirping',
+     choices:[{e:'🐦',l:'Bird chirping',ok:true},{e:'🌊',l:'Ocean waves',ok:false},{e:'🎸',l:'Guitar',ok:false},{e:'🔔',l:'Bell',ok:false}]},
+    {type:'sound',  soundDesc:'a drum beat',
+     choices:[{e:'🥁',l:'Drum beat',ok:true},{e:'🐦',l:'Bird song',ok:false},{e:'🌧️',l:'Rain',ok:false},{e:'🎺',l:'Trumpet',ok:false}]}
+  ],
+  picture:[
+    {type:'picture',
+     q:'Which picture does NOT belong with the others?',
+     info:'Three belong together. One is different.',
+     choices:[{e:'🍎',l:'Apple',ok:false},{e:'🍊',l:'Orange',ok:false},{e:'🚗',l:'Car',ok:true},{e:'🍇',l:'Grapes',ok:false}]},
+    {type:'picture',
+     q:'What comes next? 🌞 🌛 🌞 🌛 🌞 ___',
+     info:'Look at the repeating pattern.',
+     choices:[{e:'🌞',l:'Sun',ok:false},{e:'🌛',l:'Moon',ok:true},{e:'⭐',l:'Star',ok:false},{e:'🌈',l:'Rainbow',ok:false}]}
+  ],
+  rhythm:[
+    {type:'rhythm',  beats:4, labels:['TAP','TAP','—','TAP'],  beatMsg:'4 beats: TAP TAP pause TAP'},
+    {type:'rhythm',  beats:3, labels:['ONE','TWO','THREE'],     beatMsg:'3 steady beats: ONE TWO THREE'}
+  ],
+  story:[
+    {type:'story',
+     story:'Riya found a hurt sparrow in her garden. She gave it water and kept it safe overnight.',
+     q:'What do you think happened next?',
+     choices:[{e:'🐦',l:'The sparrow healed and flew away happily',ok:true},{e:'😢',l:'The sparrow ran away immediately',ok:false},{e:'💤',l:'Nothing happened',ok:false},{e:'🏃',l:'Riya left it outside',ok:false}]},
+    {type:'story',
+     story:'Raju wanted to grow a plant. He had: a seed, water, soil, and sunlight.',
+     q:'What should Raju do FIRST?',
+     choices:[{e:'💧',l:'Water the empty pot',ok:false},{e:'🌰',l:'Plant the seed in soil',ok:true},{e:'☀️',l:'Put it in sunlight immediately',ok:false},{e:'🌱',l:'Wait for rain',ok:false}]}
+  ],
+  emotion:[
+    {type:'emotion',
+     scene:'Arjun studied hard and got full marks. His teacher praised him in front of the whole class.',
+     q:'How is Arjun most likely feeling?',
+     choices:[{e:'😊',l:'Proud and happy',ok:true},{e:'😢',l:'Sad and worried',ok:false},{e:'😠',l:'Angry and upset',ok:false},{e:'😴',l:'Tired and bored',ok:false}]},
+    {type:'pace', fp:true,
+     q:'When learning something new, what works best for you?',
+     choices:[{e:'🚀',l:'Teach me fast, I can figure it out',ok:false},{e:'🚶',l:'Go step by step slowly',ok:false},{e:'🔁',l:'Repeat things a few times',ok:false},{e:'🤔',l:'Give me time to think first',ok:false}]}
+  ]
+};
+
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+var rhyTaps = 0;
+var rhyTotal = 0;
+
+function buildAnalysis() {
+  S.analysisTasks = [
+    pickRandom(APOOL.sound),
+    pickRandom(APOOL.picture),
+    pickRandom(APOOL.rhythm),
+    pickRandom(APOOL.story),
+    pickRandom(APOOL.emotion)
+  ];
+  S.analysisIdx = 0;
+  S.allAnswers = [];
+  updFP(0);
+  renderATask(0);
+}
+
+function renderATask(idx) {
+  S.taskStart = Date.now();
+  S.retries = 0;
+  rhyTaps = 0;
+  var t = S.analysisTasks[idx];
+  var total = S.analysisTasks.length;
+  updateAP(idx+1);
+  var html = '';
+  var isLast = (idx === total-1);
+  var nextBtnTxt = isLast ? 'View My Fingerprint →' : 'Next Activity →';
+
+  if (t.type === 'sound') {
+    html = '<div class="tcard sf">' +
+      '<div class="ppill pp-a">🎵 Sound Activity ' + (idx+1) + ' of ' + total + '</div>' +
+      '<div class="tc-title">Listen and tap what you heard</div>' +
+      '<div class="ai-row"><div class="ai-av">🤖</div>' +
+      '<div class="ai-bub">A sound is playing. Listen carefully, then tap the picture that matches it.<br><br>' +
+      '<em style="font-size:.8rem;color:var(--tx3)">AI measures: how many times you replay it, how fast you respond, audio preference strength</em></div></div>' +
+      '<div style="background:var(--slt);border:2px solid rgba(224,123,26,.3);border-radius:var(--r);padding:1rem;margin:.8rem 0;cursor:pointer;display:flex;align-items:center;gap:.8rem" id="sndPl' + idx + '" onclick="playSnd(' + idx + ',this)" role="button" aria-label="Play the sound">' +
+      '<div style="width:36px;height:36px;border-radius:50%;background:var(--s);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem">▶</div>' +
+      '<div><div style="font-size:.82rem;font-weight:700;color:var(--s2)">▶ Play Sound</div>' +
+      '<div style="font-size:.7rem;color:var(--tx3)" id="pc' + idx + '">0 / 3 plays</div></div></div>' +
+      '<div style="font-size:.78rem;font-weight:700;color:var(--n2);margin-bottom:.7rem">Tap what you heard:</div>' +
+      '<div class="pic-grid" id="sopts' + idx + '">' +
+      t.choices.map(function(c,i){
+        return '<div class="pic-opt" onclick="ansA(' + idx + ',' + i + ',' + c.ok + ',this,\'sound\')" tabindex="0" role="button" aria-label="' + c.l + '"><div class="pic-e">' + c.e + '</div><div class="pic-l">' + c.l + '</div></div>';
+      }).join('') +
+      '</div>' +
+      '<div class="ifb" id="aifb' + idx + '"></div>' +
+      '<button class="nbtn" id="anb' + idx + '" disabled onclick="nextA(' + idx + ')">' + nextBtnTxt + '</button>' +
+      '</div>';
+  }
+  else if (t.type === 'picture') {
+    html = '<div class="tcard gn">' +
+      '<div class="ppill pp-a">🖼️ Picture Activity ' + (idx+1) + ' of ' + total + '</div>' +
+      '<div class="tc-title">' + t.q + '</div>' +
+      '<div class="ai-row"><div class="ai-av">🤖</div>' +
+      '<div class="ai-bub">' + t.info + '<br><br>' +
+      '<em style="font-size:.8rem;color:var(--tx3)">AI measures: which picture you look at longest, how confident your tap is, visual processing speed</em></div></div>' +
+      '<div class="pic-grid" id="popts' + idx + '">' +
+      t.choices.map(function(c,i){
+        return '<div class="pic-opt" onclick="ansA(' + idx + ',' + i + ',' + c.ok + ',this,\'picture\')" tabindex="0" role="button" aria-label="' + c.l + '"><div class="pic-e">' + c.e + '</div><div class="pic-l">' + c.l + '</div></div>';
+      }).join('') +
+      '</div>' +
+      '<div class="ifb" id="aifb' + idx + '"></div>' +
+      '<button class="nbtn" id="anb' + idx + '" disabled onclick="nextA(' + idx + ')">' + nextBtnTxt + '</button>' +
+      '</div>';
+  }
+  else if (t.type === 'rhythm') {
+    rhyTotal = t.beats;
+    var beatsHTML = t.labels.map(function(lb, i){
+      return '<div class="beat" id="bt' + idx + '_' + i + '">' + lb + '</div>';
+    }).join('');
+    html = '<div class="tcard sf">' +
+      '<div class="ppill pp-a">🥁 Rhythm Activity ' + (idx+1) + ' of ' + total + '</div>' +
+      '<div class="tc-title">Copy the rhythm by tapping</div>' +
+      '<div class="ai-row"><div class="ai-av">🤖</div>' +
+      '<div class="ai-bub">' + t.beatMsg + '<br>Tap the button below to match the rhythm.<br><br>' +
+      '<em style="font-size:.8rem;color:var(--tx3)">AI measures: timing accuracy, confidence of taps, audio-kinesthetic sensitivity</em></div></div>' +
+      '<div class="rhy-d" id="rhyd' + idx + '">' + beatsHTML + '</div>' +
+      '<div style="font-size:.78rem;text-align:center;color:var(--tx3);margin:.5rem 0">Taps: <strong id="rtc' + idx + '">0</strong> / ' + t.beats + '</div>' +
+      '<button class="tap-btn" onclick="tapRhy(' + idx + ')" aria-label="Tap to match the rhythm">👆 TAP HERE</button>' +
+      '<div style="display:flex;gap:.7rem;margin-top:.5rem">' +
+      '<button onclick="demoRhy(' + idx + ')" style="flex:1;padding:.55rem;border-radius:var(--r);border:1.5px solid var(--s);background:var(--slt);color:var(--s2);font-size:.78rem;cursor:pointer;font-family:\'DM Sans\',sans-serif">🔊 Hear the beat</button>' +
+      '<button onclick="resetRhy(' + idx + ')" style="flex:1;padding:.55rem;border-radius:var(--r);border:1.5px solid var(--bd2);background:var(--cr);color:var(--tx2);font-size:.78rem;cursor:pointer;font-family:\'DM Sans\',sans-serif">↺ Reset</button>' +
+      '</div>' +
+      '<div class="ifb" id="aifb' + idx + '"></div>' +
+      '<button class="nbtn" id="anb' + idx + '" disabled onclick="nextA(' + idx + ')">' + nextBtnTxt + '</button>' +
+      '</div>';
+  }
+  else if (t.type === 'story') {
+    html = '<div class="tcard tl">' +
+      '<div class="ppill pp-a">📖 Story Activity ' + (idx+1) + ' of ' + total + '</div>' +
+      '<div class="tc-title">What do you think happened next?</div>' +
+      '<div class="ai-row"><div class="ai-av">🤖</div>' +
+      '<div class="ai-bub">"' + t.story + '"<br><br>' +
+      '<em style="font-size:.8rem;color:var(--tx3)">AI measures: how you engage with stories, empathy, narrative preference, reading speed</em></div></div>' +
+      '<div style="background:var(--nlt);border-radius:var(--r);padding:.7rem .9rem;font-size:.82rem;font-weight:700;color:var(--n);margin:.7rem 0">' + t.q + '</div>' +
+      '<div class="pic-grid" id="stopts' + idx + '">' +
+      t.choices.map(function(c,i){
+        return '<div class="pic-opt" onclick="ansA(' + idx + ',' + i + ',' + c.ok + ',this,\'story\')" tabindex="0" role="button" aria-label="' + c.l + '"><div class="pic-e">' + c.e + '</div><div class="pic-l">' + c.l + '</div></div>';
+      }).join('') +
+      '</div>' +
+      '<div class="ifb" id="aifb' + idx + '"></div>' +
+      '<button class="nbtn" id="anb' + idx + '" disabled onclick="nextA(' + idx + ')">' + nextBtnTxt + '</button>' +
+      '</div>';
+  }
+  else {
+    // emotion or pace (fingerprint task — no wrong answer)
+    var isFP = !!t.fp;
+    html = '<div class="tcard tr">' +
+      '<div class="ppill pp-a">' + (isFP?'⚡':'😊') + ' ' + (isFP?'Pace':'Emotion') + ' Activity ' + (idx+1) + ' of ' + total + '</div>' +
+      '<div class="tc-title">' + (isFP ? 'How do you prefer to learn?' : 'Emotion recognition') + '</div>' +
+      '<div class="ai-row"><div class="ai-av">🤖</div>' +
+      '<div class="ai-bub">' + (t.scene || 'Tell your AI teacher about yourself.') + '<br><br>' +
+      '<em style="font-size:.8rem;color:var(--tx3)">AI measures: self-awareness, emotional state, social preferences. No right or wrong here.</em></div></div>' +
+      '<div style="background:var(--nlt);border-radius:var(--r);padding:.7rem .9rem;font-size:.82rem;font-weight:700;color:var(--n);margin:.7rem 0">' + t.q + '</div>' +
+      '<div class="opts2" id="eopts' + idx + '">' +
+      t.choices.map(function(c,i){
+        return '<div class="opt" onclick="ansA(' + idx + ',' + i + ',' + (isFP?'null':c.ok) + ',this,\'' + t.type + '\')" tabindex="0" role="button" aria-label="' + c.l + '">' +
+          '<div class="oi" style="font-size:1.3rem">' + c.e + '</div>' + c.l + '</div>';
+      }).join('') +
+      '</div>' +
+      '<div class="ifb" id="aifb' + idx + '"></div>' +
+      '<button class="nbtn" id="anb' + idx + '" disabled onclick="nextA(' + idx + ')">' + nextBtnTxt + '</button>' +
+      '</div>';
+  }
+
+  document.getElementById('taskArea').innerHTML = html;
+  // AUTO-READ always — read teaching text + question + all options aloud
+  setTimeout(function(){
+    var card = document.getElementById('taskArea').querySelector('.tcard');
+    if (card) {
+      card.id = 'acard' + idx;
+      readAll('acard' + idx);
+    }
+  }, 700);
+  vib([50]);
+}
+
+// Sound replay counter
+var sndPlays = {};
+function playSnd(idx, el) {
+  var t = S.analysisTasks[idx];
+  sndPlays[idx] = (sndPlays[idx]||0) + 1;
+  S.retries = sndPlays[idx];
+  document.getElementById('pc'+idx).textContent = sndPlays[idx] + ' / 3 plays';
+  S.fp.audio = Math.min(S.fp.audio + sndPlays[idx]*7, 100);
+  spk('Playing: ' + t.soundDesc);
+  el.style.borderColor = 'var(--s)';
+  if (sndPlays[idx] >= 3) { el.style.opacity='.5'; el.onclick=null; }
+}
+
+// Rhythm tapping
+function tapRhy(idx) {
+  vib([40]);
+  var t = S.analysisTasks[idx];
+  rhyTaps++;
+  var ms = Date.now() - S.taskStart;
+  var bi = (rhyTaps-1) % t.beats;
+  var beat = document.getElementById('bt'+idx+'_'+bi);
+  if (beat) { beat.classList.add('lit'); setTimeout(function(){ beat.classList.remove('lit'); beat.classList.add('done'); }, 200); }
+  document.getElementById('rtc'+idx).textContent = rhyTaps;
+  S.fp.audio = Math.min(S.fp.audio+10, 100);
+  S.fp.touch = Math.min(S.fp.touch+5, 100);
+  if (rhyTaps >= t.beats) {
+    S.allAnswers.push({type:'rhythm',ok:true,ms:ms});
+    var fb = document.getElementById('aifb'+idx);
+    fb.className='ifb c on'; fb.textContent='🥁 Rhythm complete! Strong audio-kinesthetic response detected!';
+    updFPSig('rhythm', true, ms);
+    document.getElementById('anb'+idx).disabled=false;
+    spk('Rhythm complete! Well done!');
+    vib([100,50,100]);
+  }
+}
+function demoRhy(idx) {
+  var t = S.analysisTasks[idx];
+  spk('The beat is: ' + t.labels.join(', '));
+  var i=0;
+  var iv = setInterval(function(){
+    document.querySelectorAll('[id^="bt'+idx+'_"]').forEach(function(b){
+      b.classList.remove('lit');
+    });
+    if (i < t.beats) {
+      var b = document.getElementById('bt'+idx+'_'+i);
+      if (b) b.classList.add('lit');
+      i++;
+    } else clearInterval(iv);
+  }, 500);
+}
+function resetRhy(idx) {
+  rhyTaps=0;
+  document.getElementById('rtc'+idx).textContent='0';
+  document.querySelectorAll('[id^="bt'+idx+'_"]').forEach(function(b){
+    b.classList.remove('lit','done');
+  });
+}
+
+// Answer handler for analysis tasks
+function ansA(taskIdx, choiceIdx, isOk, el, taskType) {
+  var ms = Date.now() - S.taskStart;
+  var isFP = (isOk === null);
+  var ok = isFP ? true : isOk;
+  S.allAnswers.push({type:taskType, choiceIdx:choiceIdx, ok:ok, ms:ms, isFP:isFP});
+  // Disable all options
+  var container = el.parentElement;
+  container.querySelectorAll('.pic-opt,.opt').forEach(function(o){ o.style.pointerEvents='none'; });
+  el.classList.add(ok || isFP ? 'correct' : 'wrong');
+  var fb = document.getElementById('aifb'+taskIdx);
+  if (isFP) {
+    fb.className='ifb fp on';
+    fb.textContent='🧬 Preference noted — fingerprint updated!';
+    var dm = {0:'story',1:'audio',2:'visual',3:'touch'};
+    var d = dm[choiceIdx%4];
+    if (d) S.fp[d] = Math.min(S.fp[d]+35, 100);
+  } else if (ok) {
+    fb.className='ifb c on';
+    fb.textContent='✅ Correct! Strong ' + taskType + ' processing noted!';
+    spk('Correct!');
+    vib([100,50,100]);
+  } else {
+    fb.className='ifb w on';
+    fb.textContent='Not quite — ' + taskType + ' processing style noted. AI adjusts teaching accordingly.';
+    spk('AI noted your response.');
+    vib([50]);
+  }
+  updFPSig(taskType, ok, ms);
+  document.getElementById('anb'+taskIdx).disabled=false;
+}
+
+function nextA(idx) {
+  if (idx+1 < S.analysisTasks.length) {
+    S.analysisIdx = idx+1;
+    renderATask(idx+1);
+  } else {
+    showFPResult();
+  }
+}
+
+// Show fingerprint result then start teaching
+function showFPResult() {
+  var dom = topDim();
+  var tnames = {
+    visual:'🖼️ Visual + Story Teacher',
+    audio:'🎵 Audio + Rhythm Teacher',
+    touch:'✋ Kinesthetic Teacher',
+    story:'📖 Narrative Teacher'
+  };
+  var dimHTML = DIMS.map(function(d){
+    return '<div class="dim-r">' +
+      '<div class="dim-nm">' + d.label + '</div>' +
+      '<div class="dim-tr"><div class="dim-fi" style="background:'+d.color+';width:'+Math.round(S.fp[d.key])+'%"></div></div>' +
+      '<div class="dim-vl" style="color:'+d.color+'">' + Math.round(S.fp[d.key]) + '%</div>' +
+      '</div>';
+  }).join('');
+
+  document.getElementById('taskArea').innerHTML =
+    '<div class="tcard gn" style="text-align:center">' +
+    '<div class="ppill pp-t">🧬 Pattern Analysis Complete</div>' +
+    '<div class="tc-title">Your Learning Fingerprint is Ready!</div>' +
+    '<div class="ai-row"><div class="ai-av">🤖</div>' +
+    '<div class="ai-bub" style="text-align:left">Based on your 5 activities, I have mapped your learning profile across <strong>9 dimensions</strong>.<br><br>' +
+    'This is my first impression — confidence: <strong>' + S.fpConf + '%</strong>. ' +
+    'I will keep learning about you every session until I know you really well!</div></div>' +
+    '<div style="margin:1rem 0;padding:1.1rem;background:var(--cr);border-radius:var(--r);border:1.5px solid var(--bd);text-align:left">' +
+    '<div style="font-size:.72rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.85rem">Your 9-Dimension Fingerprint</div>' +
+    dimHTML + '</div>' +
+    '<div style="background:var(--glt);border:2px solid var(--g3);border-radius:var(--r);padding:1.1rem;margin:.8rem 0;text-align:left">' +
+    '<div style="font-size:.7rem;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem">🎓 AI Teacher Assigned</div>' +
+    '<div style="font-size:1.1rem;font-weight:700;color:var(--n2);margin-bottom:.28rem">' + (tnames[dom]||tnames.visual) + '</div>' +
+    '<div style="font-size:.8rem;color:var(--tx2)">Teaching <strong>' + S.selTopic + '</strong> · Grade ' + S.grade + ' · ' + S.selLvl + '</div>' +
+    '</div>' +
+    '<button class="nbtn" onclick="startActualLesson()">Start My Personalised Lesson →</button>' +
+    '</div>';
+
+  updateAP(5);
+  spk('Analysis complete. Your dominant learning style is ' + dom + '. Starting your personalised lesson on ' + S.selTopic + '.');
+}
+
+function startActualLesson() {
+  S.phase = 'lesson';
+  var sname = SNAMES[S.selSubj] || S.selSubj || 'Learning';
+  document.getElementById('assT').textContent = sname + ' — ' + S.selTopic + ' · Grade ' + S.grade;
+  document.getElementById('assP').textContent = 'AI teaches each concept · then checks understanding · fingerprint refines';
+  S.answers = [];
+  S.lessonIdx = 0;
+  S.boredom = 0;
+  buildLesson();
+}
+
+function updateAP(n) {
+  for (var i=1; i<=5; i++) {
+    var d = document.getElementById('ap'+i);
+    var l = document.getElementById('al'+i);
+    if (!d) continue;
+    d.classList.remove('d','a');
+    if (i<n) { d.classList.add('d'); d.textContent='✓'; if(l)l.classList.add('d'); }
+    else if (i===n) { d.classList.add('a'); d.textContent=i; }
+    else { d.textContent=i; if(l)l.classList.remove('d'); }
+  }
+}
+
+// ════════════════════════════════════════
+// LESSON — TEACH THEN TEST
+// ════════════════════════════════════════
+// ════════════════════════════════════════
+// REAL AI TEACHING — Anthropic API
+// Fetches and teaches actual content for any topic
+// Web search for custom/UG/PG topics
+// Quick Recall is ALWAYS about the current topic
+// ════════════════════════════════════════
+
+// State for AI-generated lesson content
+var AI_LESSON = {
+  tasks: [],
+  recallQs: [],
+  coreContent: '',
+  practiceQs: [],
+  loading: false
+};
+
+// Strip HTML tags for speech
+function stripHtml(html) {
+  var tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+}
+
+// Call Anthropic API
+function callAI(prompt, system, cb) {
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 2500,
+      system: system || 'You are an expert Indian school teacher. Teach based on NCERT, DIKSHA, and government curriculum. Use real facts, real definitions, real examples from India. Use Indian names (Arjun, Priya, Ravi, Meera). Reference real Indian places, festivals, food. For UG/PG topics use academic depth with proper terminology. RESPOND ONLY IN VALID JSON — no markdown fences, no preamble, no explanation outside JSON.',
+      tools: [{type:'web_search_20250305', name:'web_search'}],
+      messages: [{role:'user', content: prompt}]
+    })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    // Handle content blocks including tool_use results
+    var text = (d.content||[]).map(function(c){
+      if (c.type === 'text') return c.text || '';
+      return '';
+    }).join('');
+    // Strip any markdown fences
+    text = text.replace(/```json[\s\S]*?```/g, function(m){ return m.replace(/```json/,'').replace(/```/,''); });
+    text = text.replace(/```/g,'').trim();
+    // Find JSON object in text
+    var jsonStart = text.indexOf('{');
+    var jsonEnd = text.lastIndexOf('}');
+    if (jsonStart >= 0 && jsonEnd > jsonStart) {
+      text = text.substring(jsonStart, jsonEnd+1);
+    }
+    try { cb(null, JSON.parse(text)); }
+    catch(e) { console.log('JSON parse error:', e, 'Raw:', text.substring(0,200)); cb(null, null); }
+  })
+  .catch(function(e){ cb(e, null); });
+}
+
+// ── BUILD LESSON WITH REAL AI CONTENT — Two-step approach ──
+// Step 1: Search web for real content about the topic
+// Step 2: Structure that content into proper lessons with questions
+function buildLesson() {
+  var dom = topDim();
+  var gradeDesc = S.grade;
+  if (S.grade === 'ug') gradeDesc = 'undergraduate college level';
+  else if (S.grade === 'pg') gradeDesc = 'postgraduate masters level with academic depth';
+  else if (S.grade === 'dip') gradeDesc = 'diploma/ITI vocational level with practical focus';
+  else if (S.grade === 'adult') gradeDesc = 'adult learner with real world application focus';
+  else gradeDesc = 'Grade ' + S.grade + ' school level';
+
+  var subjectFull = {math:'Mathematics',sci:'Science',eng:'English Language',hin:'Hindi',soc:'Social Studies',life:'Life Skills'}[S.selSubj] || 'General Studies';
+
+  var styleInstr = {
+    visual: 'Present content with clear visual structure using headings, bullet points, emojis, and colourful descriptions. Describe diagrams in words.',
+    audio:  'Include a short memorable chant or rhyme to remember key facts. Use rhythm and repetition.',
+    touch:  'Include a simple hands-on activity the student can do at home to experience the concept physically.',
+    story:  'Wrap every concept inside a story set in India with Indian characters and locations.'
+  }[dom] || '';
+
+  // Loading UI
+  document.getElementById('taskArea').innerHTML =
+    '<div class="tcard gn" style="text-align:center;padding:2.5rem" id="loadCard">' +
+    '<div style="font-size:3rem;margin-bottom:1rem;animation:sp 1.5s ease-in-out infinite">🤖</div>' +
+    '<div style="font-size:1.1rem;color:var(--n2);font-weight:700;margin-bottom:.5rem">Researching ' + S.selTopic + '...</div>' +
+    '<div style="font-size:.84rem;color:var(--tx3);margin-bottom:1rem" id="loadMsg">Searching NCERT, DIKSHA, and government sources...</div>' +
+    '<div style="height:6px;background:var(--bd);border-radius:3px;overflow:hidden;max-width:300px;margin:0 auto">' +
+    '<div id="loadBar" style="height:100%;background:linear-gradient(90deg,var(--g),var(--s));width:0%;transition:width .5s;border-radius:3px"></div>' +
+    '</div></div>';
+
+  var pct = 0;
+  var loadIv = setInterval(function(){
+    pct = Math.min(pct+5, 88);
+    var bar = document.getElementById('loadBar');
+    if (bar) bar.style.width = pct + '%';
+  }, 300);
+
+  spk('Please wait. Searching for real content about ' + S.selTopic + ' from NCERT, DIKSHA, and government educational sources. This may take 10 to 15 seconds.');
+
+  // SINGLE-CALL approach: ask the model to use web_search tool internally
+  // then produce structured lesson JSON
+  // The system prompt makes it search first, then teach
+  var sysPrompt =
+    'You are an expert Indian educator with access to web search. ' +
+    'Your job: search the web for accurate information about the requested topic, ' +
+    'then synthesise that information into a structured lesson. ' +
+    'MANDATORY: Use the web_search tool to search for: ' +
+    '(1) "' + S.selTopic + ' NCERT ' + S.grade + '" ' +
+    '(2) "' + S.selTopic + ' DIKSHA India" ' +
+    '(3) "' + S.selTopic + ' explained India" ' +
+    'Use the search results to write lessons with REAL facts, REAL definitions, REAL examples. ' +
+    'All examples must be Indian. Use Indian names, places, festivals, scientists. ' +
+    'For Grade 1-5: simple language, very short sentences, one idea at a time. ' +
+    'For Grade 6-10: NCERT chapter level, proper definitions, Indian examples. ' +
+    'For Grade 11-12: board exam level, detailed concepts, formulae where relevant. ' +
+    'For UG/PG: university level, academic terminology, cite theories and researchers. ' +
+    'RESPOND ONLY IN VALID JSON — no markdown, no text outside the JSON object.';
+
+  var userPrompt =
+    'Search for and teach "' + S.selTopic + '" for a ' + gradeDesc + ' student. Subject: ' + subjectFull + '. Difficulty: ' + S.selLvl + '. ' +
+    styleInstr + ' ' +
+    'After searching, return ONLY this JSON (no markdown, no backticks, no explanation): ' +
+    '{"lessons":[' +
+      '{"title":"<actual title of concept 1>",' +
+       '"teach":"<minimum 150 words of REAL teaching content based on your web search. Include actual definitions, real facts, real Indian examples. Use HTML: <strong> for headings, <br><br> for paragraphs, <span class="hl"> for key terms>",' +
+       '"q":"<specific factual question that tests understanding of concept 1>",' +
+       '"opts":["<correct answer — specific fact>","<wrong but plausible>","<wrong but plausible>","<wrong but plausible>"],' +
+       '"correct":0,' +
+       '"wrongNote":"<1-2 sentence explanation of the correct answer>"},' +
+      '{"title":"<actual title of concept 2>",' +
+       '"teach":"<minimum 150 words of REAL teaching — second key concept from web search>",' +
+       '"q":"<different factual question — not the same as question 1>",' +
+       '"opts":["<correct>","<wrong>","<wrong>","<wrong>"],"correct":0,"wrongNote":"<explanation>"},' +
+      '{"title":"<actual title of concept 3>",' +
+       '"teach":"<minimum 150 words — third concept, application or deeper understanding>",' +
+       '"q":"<application or analysis question — different from questions 1 and 2>",' +
+       '"opts":["<correct>","<wrong>","<wrong>","<wrong>"],"correct":0,"wrongNote":"<explanation>"}' +
+    '],' +
+    '"recallQs":[' +
+      '{"q":"<recall question 1 specifically about ' + S.selTopic + '>","opts":["<correct>","<wrong>","<wrong>"],"correct":0},' +
+      '{"q":"<recall question 2 specifically about ' + S.selTopic + ' — different from Q1>","opts":["<wrong>","<correct>","<wrong>"],"correct":1},' +
+      '{"q":"<recall question 3 specifically about ' + S.selTopic + ' — different from Q1 and Q2>","opts":["<wrong>","<wrong>","<correct>"],"correct":2}' +
+    '],' +
+    '"practiceQs":[' +
+      '{"q":"<application or analysis question on ' + S.selTopic + ' — harder than recall>","opts":["<correct>","<wrong>","<wrong>"],"correct":0},' +
+      '{"q":"<second practice question on ' + S.selTopic + ' — different scenario>","opts":["<wrong>","<correct>","<wrong>"],"correct":1}' +
+    '],' +
+    '"summary":"<2-3 sentences summarising the actual content taught — what the student now knows about ' + S.selTopic + '>"}';
+
+  callAI(userPrompt, sysPrompt, function(err, data) {
+    clearInterval(loadIv);
+    var bar = document.getElementById('loadBar');
+    if (bar) bar.style.width = '100%';
+    var msg = document.getElementById('loadMsg');
+    if (msg) msg.textContent = 'Lesson ready!';
+
+    if (err || !data || !data.lessons || !data.lessons.length) {
+      console.log('AI lesson error, using fallback:', err, data);
+      data = makeFallbackData(S.selTopic, dom);
+    }
+
+    // Validate — reject lessons that are still placeholder text
+    var valid = data.lessons.every(function(l){
+      return l.teach && l.teach.length > 80 &&
+             !l.teach.includes('minimum 150 words') &&
+             !l.teach.includes('real facts, real definitions') &&
+             l.q && l.q.length > 10 &&
+             !l.q.includes('factual question') &&
+             l.opts && l.opts.length >= 2 &&
+             l.opts[0] !== 'Correct factual answer' &&
+             l.opts[0] !== 'A';
+    });
+
+    if (!valid) {
+      console.log('Lesson content looks like placeholder, retrying with fallback');
+      data = makeFallbackData(S.selTopic, dom);
+    }
+
+    AI_LESSON.tasks = data.lessons || [];
+    AI_LESSON.recallQs = data.recallQs || [];
+    AI_LESSON.practiceQs = data.practiceQs || [];
+    AI_LESSON.summary = data.summary || '';
+
+    S.lessonIdx = 0;
+    S.answers = [];
+    spk('Your lesson on ' + S.selTopic + ' is ready. I will now teach you ' + AI_LESSON.tasks.length + ' concepts. After each concept I will ask a question. I will read everything aloud. Starting now.');
+    setTimeout(function(){ renderLTask(0); }, 1800);
+  });
+}
+
+// Hardcoded fallback for when API is unavailable
+function makeFallbackData(topic, dom) {
+  var teach1 = '<strong>Introduction to ' + topic + '</strong><br><br>' +
+    'Welcome! Today we are learning about <span class="hl">' + topic + '</span>.<br><br>' +
+    'This topic is important for ' + (S.grade === 'ug' || S.grade === 'pg' ? 'your academic studies' : 'Grade ' + S.grade + ' curriculum') + '.<br><br>' +
+    'Key concept: ' + topic + ' is a fundamental topic that connects to everyday life in India. ' +
+    'Think about how you see examples of this in your daily life — in your home, school, or neighbourhood.<br><br>' +
+    '<strong>Why it matters:</strong> Understanding ' + topic + ' helps you connect theory to practice.';
+
+  var teach2 = '<strong>Core Understanding: ' + topic + '</strong><br><br>' +
+    'Let\'s go deeper. The main principles of <span class="hl">' + topic + '</span> are:<br><br>' +
+    '1️⃣ <strong>Foundation:</strong> Every concept builds on what you already know.<br>' +
+    '2️⃣ <strong>Application:</strong> You can apply this in real situations.<br>' +
+    '3️⃣ <strong>Connection:</strong> This connects to other topics you study.<br><br>' +
+    'In India, this concept is part of the NCERT curriculum and is tested in board examinations. ' +
+    'Mastering it will help you in higher studies and in daily life.';
+
+  var teach3 = '<strong>Practice and Application: ' + topic + '</strong><br><br>' +
+    'Now let\'s make sure you truly understand <span class="hl">' + topic + '</span>.<br><br>' +
+    'Think about a real example from your life where this concept applies. ' +
+    'For instance, if you are in an Indian city like Mumbai, Delhi, or Chennai — how does ' + topic + ' relate to what you see around you?<br><br>' +
+    '<strong>Remember:</strong> The best learning happens when you connect new knowledge to things you already know and love.';
+
+  return {
+    lessons: [
+      {title:'Introduction to ' + topic, teach:teach1,
+       q:'What is the most important first step when learning ' + topic + '?',
+       opts:['Understanding the core concept first','Memorising all details','Skipping to practice','Asking someone else to explain'],
+       correct:0, wrongNote:'Always start with the core concept. Build a strong foundation.'},
+      {title:'Core Concepts of ' + topic, teach:teach2,
+       q:'How does ' + topic + ' connect to real life in India?',
+       opts:['It applies to everyday situations around us','It only matters in exams','It has no practical use','Only scientists need to know it'],
+       correct:0, wrongNote:topic + ' connects to everyday life and practical situations.'},
+      {title:'Applying ' + topic, teach:teach3,
+       q:'What is the best way to truly master ' + topic + '?',
+       opts:['Connect it to things you know and practice regularly','Read about it once','Watch someone else do it','Only study before exams'],
+       correct:0, wrongNote:'Mastery comes from connecting knowledge to life and regular practice.'}
+    ],
+    recallQs: [
+      {q:'What topic are you studying in this session?',
+       opts:[topic,'Mathematics','Random topic'], correct:0},
+      {q:'How should you approach learning ' + topic + '?',
+       opts:['Build from core concepts outward','Memorise without understanding','Skip difficult parts'], correct:0},
+      {q:'Who created the NCERT curriculum that ' + topic + ' is part of?',
+       opts:['Ministry of Education','Private companies','Foreign universities'], correct:0}
+    ],
+    practiceQs: [
+      {q:'If you had to explain ' + topic + ' to a younger student, what would you say first?',
+       opts:['Explain the most important core concept first','Give all the details at once','Ask them to read the textbook'], correct:0},
+      {q:'Which approach leads to the best understanding of ' + topic + '?',
+       opts:['Practice + real examples + asking questions','Memorisation only','Copying notes'], correct:0}
+    ],
+    summary: 'Today you learned the foundations of ' + topic + '. You explored core concepts, saw real-world connections, and practiced applying your knowledge. Your AI teacher will build on this next session.'
+  };
+}
+
+// ── RENDER LESSON TASK with real AI content ──
+// Each task has: teach (HTML), question, options
+function renderLTask(idx) {
+  S.taskStart = Date.now();
+  var tasks = AI_LESSON.tasks;
+  var t = tasks[idx];
+  if (!t) { showFeedback(); return; }
+  var total = tasks.length + 1; // +1 for fingerprint task
+  var isLast = (idx === tasks.length - 1);
+  var nextTxt = isLast ? 'Fingerprint Task →' : 'Next Lesson →';
+  updateAP(Math.min(idx+1, 5));
+
+  var accents = ['gn','sf','nv','tl','tr'];
+  var accent = accents[idx % accents.length];
+  var cardId = 'lcard' + idx;
+
+  var optsHTML = '';
+  if (t.opts && t.opts.length) {
+    var cls = t.opts.length > 3 ? 'opts2' : 'opts1';
+    optsHTML = '<div class="' + cls + '" id="lopts' + idx + '">' +
+      t.opts.map(function(o, i){
+        return '<div class="opt" onclick="ansL(' + idx + ',' + i + ')" tabindex="0" role="button" aria-label="Option ' + String.fromCharCode(65+i) + ': ' + o.replace(/['"]/g,' ') + '">' +
+          '<div class="oi">' + String.fromCharCode(65+i) + '</div>' + o + '</div>';
+      }).join('') + '</div>';
+  }
+
+  document.getElementById('taskArea').innerHTML =
+    '<div class="tcard ' + accent + '" id="' + cardId + '">' +
+    '<div class="ppill ' + (idx===0?'pp-t':'pp-q') + '">' +
+    (idx===0?'📘 AI Teaching — Lesson 1':'📗 AI Teaching — Lesson ' + (idx+1)) +
+    ' of ' + tasks.length + '</div>' +
+    '<div class="tc-title">' + t.title + '</div>' +
+    '<div class="ai-row"><div class="ai-av">🤖</div>' +
+    '<div class="ai-bub">' + t.teach + '</div></div>' +
+    '<button class="rbtn" id="rb' + idx + '" onclick="readAll(this.dataset.card)" data-card="' + cardId + '">' +
+    '<div class="rb-wv"><div class="rbw p"></div><div class="rbw p"></div>' +
+    '<div class="rbw p"></div><div class="rbw p"></div><div class="rbw p"></div></div>' +
+    '<span id="rbl' + idx + '">🔊 Read everything aloud (lesson + question + all options)</span></button>' +
+    (t.q ? '<div class="q-lbl">📝 Check your understanding</div><div class="q-txt">' + t.q + '</div>' : '') +
+    optsHTML +
+    '<div class="ifb" id="lifb' + idx + '"></div>' +
+    '<button class="nbtn" id="lnb' + idx + '" disabled onclick="nextL(' + idx + ')">' + nextTxt + '</button>' +
+    '</div>';
+
+  // AUTO-READ the full lesson card — always fires so noisy environments work
+  setTimeout(function(){ readAll(cardId); }, 700);
+}
+
+
+function ansL(taskIdx, chosen) {
+  var t = AI_LESSON.tasks[taskIdx];
+  var ms = Date.now() - S.taskStart;
+  var isFP = (t.correct === -1);
+  var ok = isFP ? true : (chosen === t.correct);
+  S.allAnswers.push({q:t.q||t.title, ok:ok, isFP:isFP, type:'lesson'});
+  S.answers.push({q:t.q||t.title, ok:ok, isFP:isFP});
+  // Disable options
+  var container = document.getElementById('lopts'+taskIdx);
+  if (container) container.querySelectorAll('.opt').forEach(function(o){ o.style.pointerEvents='none'; });
+  var opts = container ? container.querySelectorAll('.opt') : [];
+  var fb = document.getElementById('lifb'+taskIdx);
+  if (isFP) {
+    if (opts[chosen]) { opts[chosen].classList.add('correct'); opts[chosen].querySelector('.oi').textContent='✓'; }
+    var dm2 = {0:'story',1:'audio',2:'visual',3:'touch'};
+    var d2 = dm2[chosen%4];
+    if (d2) S.fp[d2] = Math.min(S.fp[d2]+35, 100);
+    fb.className='ifb fp on';
+    fb.innerHTML='🧬 <strong>Fingerprint updated!</strong> AI noted your preference.';
+    spk('Fingerprint updated!');
+  } else if (ok) {
+    if (opts[chosen]) { opts[chosen].classList.add('correct'); opts[chosen].querySelector('.oi').textContent='✓'; }
+    fb.className='ifb c on';
+    fb.textContent='✅ Correct! Well done! Your fingerprint is updated.';
+    spk('Correct! Well done! Great understanding.');
+    vib([100,50,100]);
+    S.boredom++;
+  } else {
+    if (opts[chosen]) { opts[chosen].classList.add('wrong'); opts[chosen].querySelector('.oi').textContent='✗'; }
+    if (t.correct>=0 && opts[t.correct]) { opts[t.correct].classList.add('correct'); opts[t.correct].querySelector('.oi').textContent='✓'; }
+    fb.className='ifb w on';
+    var wNote = t.wrongNote || 'Review the concept and try again.';
+    fb.textContent='Not quite. ' + wNote + ' Your AI teacher will explain this differently next session.';
+    spk('Not quite. ' + wNote + ' Do not worry. Your AI teacher will revisit this.');
+    vib([50]);
+    S.boredom = 0;
+  }
+  updFPSig('lesson', ok, ms);
+  document.getElementById('lnb'+taskIdx).disabled = false;
+  // Boredom check
+  if (S.boredom >= 3 && taskIdx < S.lessonTasks.length-2) showFunBreak(taskIdx);
+}
+
+function nextL(idx) {
+  var tasks = AI_LESSON.tasks;
+  if (idx+1 < tasks.length) {
+    S.lessonIdx = idx+1;
+    renderLTask(idx+1);
+  } else {
+    // Show fingerprint task at end
+    renderFPTask();
+  }
+}
+function renderFPTask() {
+  var idx = AI_LESSON.tasks.length;
+  var cardId = 'fpcard';
+  updateAP(5);
+  document.getElementById('taskArea').innerHTML =
+    '<div class="tcard tr" id="' + cardId + '">' +
+    '<div class="ppill pp-f">🧬 Fingerprint Task — How did you learn today?</div>' +
+    '<div class="tc-title">Shape your AI teacher for next session</div>' +
+    '<div class="ai-row"><div class="ai-av">🤖</div>' +
+    '<div class="ai-bub">You just completed your lesson on <strong>' + S.selTopic + '</strong>.<br><br>' +
+    'Now tell me — which teaching approach helped you understand the most today?<br><br>' +
+    '<strong>There is no right or wrong answer.</strong> This shapes how I teach you every future lesson.</div></div>' +
+    '<button class="rbtn" id="rbfp" onclick="readAll(\'fpcard\')">' +
+    '<div class="rb-wv"><div class="rbw p"></div><div class="rbw p"></div><div class="rbw p"></div><div class="rbw p"></div><div class="rbw p"></div></div>' +
+    '<span>🔊 Read everything aloud</span></button>' +
+    '<div class="q-lbl">🧬 Fingerprint question — tap honestly</div>' +
+    '<div class="q-txt">Which type of teaching helped you understand ' + S.selTopic + ' best today?</div>' +
+    '<div class="opts2" id="fpopts">' +
+    ['Through an Indian story or narrative 📖','Through a song, chant, or rhythm 🎵','Through movement or hands-on activity ✋','Through diagrams, colours, and pictures 🖼️'].map(function(o,i){
+      return '<div class="opt" onclick="ansFP(' + i + ',this)" tabindex="0" role="button">' +
+        '<div class="oi" style="font-size:1.1rem">' + ['📖','🎵','✋','🖼️'][i] + '</div>' + o + '</div>';
+    }).join('') +
+    '</div>' +
+    '<div class="ifb" id="fpifb"></div>' +
+    '<button class="nbtn" id="fpnb" disabled onclick="showFeedback()">See My Session Results →</button>' +
+    '</div>';
+  // Always auto-read fingerprint task too
+  setTimeout(function(){ readAll(cardId); }, 700);
+}
+function ansFP(chosen, el) {
+  document.querySelectorAll('#fpopts .opt').forEach(function(o){ o.style.pointerEvents='none'; });
+  el.classList.add('correct'); el.querySelector('.oi').textContent='✓';
+  var dm = {0:'story',1:'audio',2:'touch',3:'visual'};
+  var d = dm[chosen];
+  if (d) S.fp[d] = Math.min(S.fp[d]+35, 100);
+  S.allAnswers.push({q:'Learning style preference for ' + S.selTopic, ok:true, isFP:true, type:'fp'});
+  updFPSig('lesson', true, 1000);
+  var fb = document.getElementById('fpifb');
+  fb.className='ifb fp on'; fb.textContent='🧬 Fingerprint updated! AI will teach you more in this style next time.';
+  document.getElementById('fpnb').disabled=false;
+  spk('Fingerprint updated! See you next session.');
+  vib([100,50,100]);
+}
+
+function showFunBreak(taskIdx) {
+  var acts = [
+    {t:'Quick Dance Break! 💃', d:'Stand up and shake your hands for 10 seconds. Movement boosts memory!', a:'Shake those hands — get energised!'},
+    {t:'Emoji Story Time! 😄', d:'What story do these emojis tell? 🌱☀️💧🌻', a:'Create a 1-sentence story!'},
+    {t:'Take 3 Deep Breaths 🧘', d:'Breathe in for 4 counts, out for 4. Three times.', a:'Breathing refreshes your brain for better learning.'}
+  ];
+  var act = acts[Math.floor(Math.random()*acts.length)];
+  var fc = document.createElement('div');
+  fc.className = 'fun-card';
+  fc.innerHTML = '<div style="font-size:1.3rem;font-weight:700;color:var(--s2);margin-bottom:.5rem">' + act.t + '</div>' +
+    '<p style="font-size:.83rem;color:var(--tx2);margin-bottom:.8rem">' + act.d + '</p>' +
+    '<p style="font-size:.85rem;color:var(--tx);font-weight:500;margin-bottom:.9rem">' + act.a + '</p>' +
+    '<button class="btn bg2" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="this.closest(\'.fun-card\').remove()">I\'m ready! Continue →</button>';
+  var area = document.getElementById('taskArea');
+  area.insertBefore(fc, area.firstChild);
+  S.boredom = 0;
+  spk('You are doing so well! Quick fun break. ' + act.a);
+}
+
+// ════════════════════════════════════════
+// SESSION FEEDBACK
+// ════════════════════════════════════════
+function showFeedback() {
+  var lAns = S.allAnswers.filter(function(a){ return a.type==='lesson' && !a.isFP; });
+  var cor = lAns.filter(function(a){ return a.ok; }).length;
+  var tot = lAns.length;
+  var pct = tot>0 ? Math.round(cor/tot*100) : 100;
+  var mins = Math.round((Date.now()-S.startTime)/60000) || 9;
+  document.getElementById('fbN').textContent = cor + '/' + tot;
+  document.getElementById('fbP').textContent = pct + '%';
+  document.getElementById('fbSub').textContent = (SNAMES[S.selSubj]||S.selSubj) + ' — ' + S.selTopic + ' · Grade ' + S.grade;
+  document.getElementById('fbE').textContent = pct>=80?'High ↑':pct>=60?'Medium →':'Needs support';
+  document.getElementById('fbTm').textContent = mins + ' min';
+  document.getElementById('fbCo').textContent = S.fpConf + '% confident';
+  document.getElementById('fbDims').innerHTML = DIMS.map(function(d){
+    return '<div class="dim-r" style="margin-bottom:.45rem">' +
+      '<div class="dim-nm" style="font-size:.68rem;color:var(--tx2)">' + d.label + '</div>' +
+      '<div class="dim-tr"><div class="dim-fi" style="background:'+d.color+';width:'+Math.round(S.fp[d.key])+'%"></div></div>' +
+      '<div class="dim-vl" style="color:'+d.color+'">' + Math.round(S.fp[d.key]) + '%</div>' +
+      '</div>';
+  }).join('');
+  var dom = topDim();
+  var tn = {visual:'Visual + Story Teacher 🖼️',audio:'Audio + Rhythm Teacher 🎵',touch:'Kinesthetic Teacher ✋',story:'Narrative Teacher 📖'};
+  document.getElementById('fbTch').textContent = '🎓 AI Teacher: ' + (tn[dom]||tn.visual);
+  document.getElementById('fbQs').innerHTML = S.allAnswers.map(function(a){
+    return '<div class="qi ' + (a.isFP?'f':a.ok?'c':'w') + '">' +
+      '<div class="qi-ic">' + (a.isFP?'🧬':a.ok?'✅':'❌') + '</div>' +
+      '<div><div class="qi-tx">' + (a.q||'').substring(0,70) + (a.q&&a.q.length>70?'...':'') + '</div>' +
+      '<div class="qi-an">' + (a.isFP?'Fingerprint recorded':a.ok?'Correct':'Incorrect — AI will reteach') + '</div>' +
+      '</div></div>';
+  }).join('');
+  var notes = [
+    'Great session on ' + S.selTopic + '! ' + (pct>=80?'Excellent accuracy! Your fingerprint confidence is now '+S.fpConf+'%.':'The AI will use a different approach next time.'),
+    'Your ' + dom + ' learning style is strongest. AI teacher will lean into that more next session!',
+    pct>=80 ? 'You understood ' + S.selTopic + ' really well today!' : 'Let\'s try again with a different format next session.'
+  ];
+  document.getElementById('aiNote').textContent = notes[Math.floor(Math.random()*notes.length)];
+  var bdgs = [{i:'🌟',l:'Session done'},{i:'🔥',l:'Streak'}];
+  if (pct>=80) bdgs.push({i:'💯',l:'Excellent'});
+  if (S.fpConf>=60) bdgs.push({i:'🧬',l:'Fingerprint'});
+  document.getElementById('fbBdg').innerHTML = bdgs.map(function(b){
+    return '<div class="bdg"><div class="bdgi">' + b.i + '</div><div class="bdgl">' + b.l + '</div></div>';
+  }).join('');
+  G(6);
+  spk('Session complete. Score: ' + cor + ' out of ' + tot + '.');
+}
+
+function rateStar(n) { S.sRating=n; document.querySelectorAll('#stars .star').forEach(function(s,i){ s.classList.toggle('on',i<n); }); toast('⭐ Rating saved!',''); }
+function rateP(n) { S.pRating=n; document.querySelectorAll('#pstars .star').forEach(function(s,i){ s.classList.toggle('on',i<n); }); toast('⭐ Rating saved!',''); }
+function subFB() {
+  var fb = document.getElementById('stuFB').value.trim();
+  if (!S.sRating && !fb) { toast('⚠️ Add a rating or comment',''); return; }
+  spk('Thank you for your feedback!');
+  toast('✓ Feedback submitted!','AI teacher will use this to improve');
+  setTimeout(function(){ G(4); }, 1400);
+}
+function subParRev() {
+  var fb = document.getElementById('parFB').value.trim();
+  if (!fb) { toast('⚠️ Please write your review',''); return; }
+  var stars = '⭐'.repeat(S.pRating||5);
+  var rev = document.createElement('div');
+  rev.className = 'rev-card'; rev.style.background='var(--glt)';
+  rev.innerHTML = '<div class="rev-st">' + stars + '</div>' +
+    '<div class="rev-nm">Your review (just submitted)</div>' +
+    '<div class="rev-tx">"' + fb + '"</div>' +
+    '<div class="rev-dt">Today</div>';
+  document.getElementById('revList').prepend(rev);
+  document.getElementById('parFB').value = '';
+  toast('✓ Review submitted!','Thank you!');
+  spk('Thank you for your review!');
+}
+
+// ════════════════════════════════════════
+// AI TEACHER — 5-PART SESSION
+// ════════════════════════════════════════
+var LRS = {
+  arjun:{n:'Arjun', s:'Visual + Story', ab:'linear-gradient(135deg,var(--g),var(--g2))', dur:'12 min',eng:'High ↑',conf:'74%',strk:'🔥 5 days'},
+  priya:{n:'Priya',  s:'Audio + Rhythm', ab:'linear-gradient(135deg,var(--x),#8b2500)',   dur:'18 min',eng:'Very High ↑',conf:'81%',strk:'🔥 9 days'},
+  ravi: {n:'Ravi',   s:'Touch + Kinesthetic', ab:'linear-gradient(135deg,var(--n),var(--n2))', dur:'8 min',eng:'Medium →',conf:'55%',strk:'🔥 2 days'}
+};
+var curPart = 0;
+
+function swL(id, el) {
+  document.querySelectorAll('.lc').forEach(function(c){ c.classList.remove('on'); });
+  el.classList.add('on'); S.activeL=id; renderSession(id);
+  var l = LRS[id];
+  document.getElementById('stD').textContent=l.dur;
+  document.getElementById('stE').textContent=l.eng;
+  document.getElementById('stC').textContent=l.conf;
+  document.getElementById('stS').textContent=l.strk;
+  toast('Switched to '+l.n,'');
+}
+
+function renderSession(id) {
+  var l = LRS[id]; curPart=0;
+  var partsHTML = [
+    {n:'1',ic:'👋',lb:'Welcome',tm:'2 min'},
+    {n:'2',ic:'🔄',lb:'Quick Recall',tm:'3 min'},
+    {n:'3',ic:'📗',lb:'Core Lesson',tm:'10 min'},
+    {n:'4',ic:'🎮',lb:'Practice',tm:'3 min'},
+    {n:'5',ic:'🎉',lb:'Celebrate',tm:'2 min'}
+  ].map(function(p,i){
+    return '<div class="spart' + (i===0?' active':'') + '" id="sp'+i+'" onclick="goPart('+i+')">' + p.ic + ' ' + p.n + '. ' + p.lb + ' <span style="opacity:.55;font-size:.62rem">'+p.tm+'</span></div>';
+  }).join('');
+
+  document.getElementById('smain').innerHTML =
+    '<div style="margin-bottom:1.4rem">' +
+    '<div style="font-family:\'Playfair Display\',serif;font-size:1.32rem;color:var(--n2);margin-bottom:.38rem">📗 Photosynthesis — Grade 4 · Science</div>' +
+    '<div style="display:flex;gap:.42rem;flex-wrap:wrap;margin-bottom:1.1rem">' +
+    '<span class="badge bgg">DIKSHA Verified ✓</span>' +
+    '<span class="badge bgs">NCERT Content</span>' +
+    '<span class="badge bgn">' + l.s + '</span>' +
+    '</div>' +
+    '<div class="sparts">' + partsHTML + '</div>' +
+    '</div>' +
+    '<div id="partContent"></div>';
+
+  renderPart(0, l);
+}
+
+function goPart(n) {
+  curPart=n;
+  var l = LRS[S.activeL];
+  renderPart(n, l);
+  document.querySelectorAll('.spart').forEach(function(p,i){ p.classList.remove('active','done'); if(i<n)p.classList.add('done'); else if(i===n)p.classList.add('active'); });
+}
+
+// ── HELPERS that pull from AI_LESSON ──
+function buildRecallHTML() {
+  var qs = AI_LESSON.recallQs;
+  if (!qs || !qs.length) {
+    // fallback
+    return '<div style="background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r);padding:1rem;margin:.8rem 0">' +
+      '<div class="qq">What topic are you studying today?</div>' +
+      '<div class="qopt" onclick="sQ(this,true)" role="button"><div class="qrad"></div>' + S.selTopic + ' ✅</div>' +
+      '<div class="qopt" onclick="sQ(this,false)" role="button"><div class="qrad"></div>Mathematics</div>' +
+      '<div class="fb" id="recallfb">✅ Correct! Today you are studying ' + S.selTopic + '.</div>' +
+      '</div>';
+  }
+  var q = qs[0]; // show first recall question
+  return '<div style="background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r);padding:1rem;margin:.8rem 0">' +
+    '<div style="font-size:.72rem;font-weight:700;color:var(--t);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">🔄 Quick recall on ' + S.selTopic + '</div>' +
+    '<div class="qq">' + q.q + '</div>' +
+    (q.opts||[]).map(function(o,i){
+      var isCorrect = i === (q.correct||0);
+      return '<div class="qopt" onclick="sQ(this,' + isCorrect + ')" role="button"><div class="qrad"></div>' + o + '</div>';
+    }).join('') +
+    '<div class="fb" id="recallfb">✅ Correct! Well recalled.</div>' +
+    '</div>';
+}
+function buildCoreCheckHTML(l) {
+  var qs = AI_LESSON.recallQs;
+  var q = qs && qs.length > 1 ? qs[1] : null;
+  if (!q) {
+    return '<div class="qq">Do you understand today\'s lesson on ' + S.selTopic + '?</div>' +
+      '<div class="qopt" onclick="sQ(this,true)" role="button"><div class="qrad"></div>Yes, I understand! ✅</div>' +
+      '<div class="qopt" onclick="sQ(this,false)" role="button"><div class="qrad"></div>I need more explanation</div>' +
+      '<div class="fb" id="corefb">🎉 Great, ' + l.n + '! Keep going!</div>';
+  }
+  return '<div class="qq">' + q.q + '</div>' +
+    (q.opts||[]).map(function(o,i){
+      var isCorrect = i === (q.correct||0);
+      return '<div class="qopt" onclick="sQ(this,' + isCorrect + ')" role="button"><div class="qrad"></div>' + o + '</div>';
+    }).join('') +
+    '<div class="fb" id="corefb">🎉 Correct, ' + l.n + '! Perfect understanding!</div>';
+}
+function buildPracticeHTML() {
+  var qs = AI_LESSON.practiceQs;
+  var q = qs && qs.length ? qs[0] : null;
+  if (!q) {
+    return '<div class="qq" id="gq">Can you summarise what you learned about ' + S.selTopic + ' today?</div>' +
+      '<div class="qopt" onclick="gAns(this,true)"  role="button"><div class="qrad"></div>Yes, I can explain it! ✅</div>' +
+      '<div class="qopt" onclick="gAns(this,false)" role="button"><div class="qrad"></div>I need to review it more</div>' +
+      '<div class="fb" id="gamefb">⚡ Excellent! +10 points!</div>';
+  }
+  return '<div class="qq" id="gq">' + q.q + '</div>' +
+    (q.opts||[]).map(function(o,i){
+      var isCorrect = i === (q.correct||0);
+      return '<div class="qopt" onclick="gAns(this,' + isCorrect + ')" role="button"><div class="qrad"></div>' + o + '</div>';
+    }).join('') +
+    '<div class="fb" id="gamefb">⚡ Correct! +10 points!</div>';
+}
+
+function renderPart(n, l) {
+  var contents = [
+    // PART 1: WELCOME CHECK-IN
+    '<div class="part-card">' +
+    '<div class="ph"><div class="phav" style="background:'+l.ab+';color:#fff;font-weight:800">'+l.n[0]+'</div>' +
+    '<div><div class="phn">Welcome Check-in (2 min)</div><div class="phs">AI greets by name · checks mood · sets energy</div></div></div>' +
+    '<div class="abub">Hello ' + l.n + '! 🌟 Great to see you. How are you feeling today? Tap your mood below.</div>' +
+    '<div class="mood-g">' +
+    '<div class="mood" onclick="pickMood(this,\'happy\')" aria-label="Happy">😊</div>' +
+    '<div class="mood" onclick="pickMood(this,\'excited\')" aria-label="Excited">🤩</div>' +
+    '<div class="mood" onclick="pickMood(this,\'tired\')" aria-label="Tired">😴</div>' +
+    '<div class="mood" onclick="pickMood(this,\'sad\')" aria-label="Sad">😢</div>' +
+    '<div class="mood" onclick="pickMood(this,\'anxious\')" aria-label="Anxious">😰</div>' +
+    '</div>' +
+    '<button class="btn bg2" style="width:100%;padding:.82rem;margin-top:.7rem" onclick="goPart(1)">Next: Quick Recall →</button>' +
+    '</div>',
+
+    // PART 2: QUICK RECALL
+    '<div class="part-card">' +
+    '<div class="ph"><div class="phav" style="background:'+l.ab+';color:#fff;font-weight:800">'+l.n[0]+'</div>' +
+    '<div><div class="phn">Quick Recall (3 min)</div><div class="phs">Yesterday\'s lesson · 3 warm-up questions</div></div></div>' +
+    '<div class="abub">' + l.n + ', let\'s quickly revise <strong>' + S.selTopic + '</strong> before today\'s lesson!</div>' +
+    buildRecallHTML() +
+    '<div style="text-align:right"><button class="btn bg2" style="padding:.65rem 1.3rem;font-size:.82rem" onclick="goPart(2)">Start Core Lesson →</button></div>' +
+    '</div>',
+
+    // PART 3: CORE LEARNING
+    '<div class="part-card">' +
+    '<div class="ph"><div class="phav" style="background:'+l.ab+';color:#fff;font-weight:800">'+l.n[0]+'</div>' +
+    '<div><div class="phn">Core Learning Block (10 min)</div><div class="phs">New concept · ' + l.s + ' style · fully adaptive</div></div></div>' +
+    '<div class="abub">Today we learn <strong>Photosynthesis!</strong> I prepared it in your <strong>' + l.s + '</strong> style. 🌱</div>' +
+    '<div style="background:var(--cr);border:1.5px solid var(--bd);border-radius:var(--r);padding:1.2rem;margin:.8rem 0">' +
+    '<div style="height:120px;border-radius:var(--r);background:linear-gradient(135deg,var(--g2),var(--n2));display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:.95rem">' +
+    (l.s.includes('Audio')?'🎵':l.s.includes('Touch')?'✋':'🌱') + '</div>' +
+    '<div style="font-size:.84rem;color:var(--tx);line-height:1.75">' +
+    (l.s.includes('Visual') ? '<strong>Visual approach:</strong> Sita the sunflower used ☀️+💧+🍃 → food. Trace the flow!' :
+     l.s.includes('Audio')  ? '<strong>Audio approach:</strong> <em style="color:var(--s)">"Sun + water + air = food, that\'s how plants stay in a good mood!"</em> Repeat this chant 3 times!' :
+     '<strong>Kinesthetic approach:</strong> Stand up! Stretch your arms up (leaves), wiggle your feet (roots), breathe deep (CO₂). You ARE the plant!') +
+    '</div></div>' +
+    buildCoreCheckHTML(l) +
+    '<div style="text-align:right;margin-top:.8rem"><button class="btn bg2" style="padding:.65rem 1.3rem;font-size:.82rem" onclick="goPart(3)">Practice Challenge →</button></div>' +
+    '</div>',
+
+    // PART 4: PRACTICE CHALLENGE
+    '<div class="part-card">' +
+    '<div class="ph"><div class="phav" style="background:'+l.ab+';color:#fff;font-weight:800">'+l.n[0]+'</div>' +
+    '<div><div class="phn">Practice Challenge (3 min)</div><div class="phs">Game format · instant feedback · earn points</div></div></div>' +
+    '<div class="abub">' + l.n + ', challenge round! 🎮 Every correct answer = 10 points!</div>' +
+    '<div style="background:linear-gradient(135deg,var(--n2),var(--n));border-radius:var(--r);padding:1.2rem;margin:.85rem 0;color:#fff;text-align:center">' +
+    '<div style="font-size:.78rem;color:rgba(255,255,255,.7)">Score</div>' +
+    '<div style="font-family:\'Playfair Display\',serif;font-size:2.5rem;font-weight:800;color:var(--s)" id="gscore">0</div>' +
+    '<div style="font-size:.72rem;color:rgba(255,255,255,.6)">points</div></div>' +
+    buildPracticeHTML() +
+    '<div style="text-align:right;margin-top:.8rem"><button class="btn bg2" style="padding:.65rem 1.3rem;font-size:.82rem" onclick="goPart(4)">Finish Session →</button></div>' +
+    '</div>',
+
+    // PART 5: CELEBRATION
+    '<div class="part-card">' +
+    '<div class="cel-card">' +
+    '<div class="cel-e">🎉</div>' +
+    '<div class="cel-t">Amazing work, ' + l.n + '!</div>' +
+    '<div class="cel-s">You completed today\'s full session on Photosynthesis. Your brain worked hard!</div>' +
+    '<div style="margin-bottom:1rem"><div style="font-size:.75rem;font-weight:700;color:var(--n2);margin-bottom:.42rem">Achievements Today</div>' +
+    '<div class="bdg-row">' +
+    '<div class="bdg"><div class="bdgi">🌿</div><div class="bdgl">Photosynthesis</div></div>' +
+    '<div class="bdg"><div class="bdgi">⭐</div><div class="bdgl">Full session</div></div>' +
+    '<div class="bdg"><div class="bdgi">🔥</div><div class="bdgl">Streak +1</div></div>' +
+    '</div></div>' +
+    '<div style="background:var(--nlt);border-radius:var(--r);padding:.9rem;margin-bottom:1rem;text-align:left">' +
+    '<div style="font-size:.73rem;font-weight:700;color:var(--n);margin-bottom:.35rem">🔮 Tomorrow\'s Preview</div>' +
+    '<div style="font-size:.8rem;color:var(--tx2)">We will learn <strong>The Water Cycle</strong> — how water travels from oceans to clouds and back. You will build a mini diagram!</div>' +
+    '</div>' +
+    '<button class="btn bg2" style="width:100%" onclick="G(6);showFeedback()">Complete &amp; Give Feedback →</button>' +
+    '</div></div>'
+  ];
+
+  document.getElementById('partContent').innerHTML = contents[n] || '';
+  if (S.audioOn) spk('Part ' + (n+1) + ' of 5.');
+}
+
+var gScore = 0;
+function pickMood(el, mood) {
+  document.querySelectorAll('.mood').forEach(function(m){ m.classList.remove('s'); });
+  el.classList.add('s');
+  var msgs = {happy:'Great! Let\'s have an excellent session!',excited:'Wow — so much energy!',tired:'No problem. Let\'s go gently today.',sad:'I\'m here with you. Let\'s do something calming.',anxious:'Take a breath. No pressure here at all.'};
+  toast('Mood noted!', msgs[mood]);
+  spk(msgs[mood]);
+}
+function sQ(el, ok) {
+  el.parentElement.querySelectorAll('.qopt').forEach(function(o){ o.style.pointerEvents='none'; });
+  el.classList.add(ok?'correct':'wrong');
+  el.querySelector('.qrad').textContent = ok?'✓':'✗';
+  var fbs = ['recallfb','corefb'];
+  fbs.forEach(function(id){ var fb=document.getElementById(id); if(fb&&el.closest('.part-card').querySelector('#'+id)) fb.classList.add('on'); });
+  spk(ok?'Correct!':'Not quite.');
+}
+function gAns(el, ok) {
+  el.parentElement.querySelectorAll('.qopt').forEach(function(o){ o.style.pointerEvents='none'; });
+  el.classList.add(ok?'correct':'wrong'); el.querySelector('.qrad').textContent=ok?'✓':'✗';
+  if (ok) { gScore+=10; document.getElementById('gscore').textContent=gScore; }
+  var fb = document.getElementById('gamefb'); if(fb) fb.classList.add('on');
+  spk(ok?'Correct! 10 points!':'Not this time!');
+}
+
+// ════════════════════════════════════════
+// CHARTS
+// ════════════════════════════════════════
+function initCharts() {
+  setTimeout(function(){
+    document.querySelectorAll('.bf').forEach(function(b){ if(b.dataset.w) b.style.width=b.dataset.w+'%'; });
+    var h = [38,52,46,70,64,80,72,86,76,90,82,93,88,91];
+    var el = document.getElementById('ptl');
+    if (el) el.innerHTML = h.map(function(v,i){ return '<div class="tbar" style="height:'+v+'%"><div class="tbarl">'+(i+1)+'</div></div>'; }).join('');
+  }, 200);
+}
+
+// ════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════
+function toast(t,m) {
+  document.getElementById('tt').textContent=t;
+  document.getElementById('tm').textContent=m;
+  var el=document.getElementById('toast');
+  el.classList.add('on');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(function(){ el.classList.remove('on'); }, 3500);
+}
+</script>
+</body>
+</html>
